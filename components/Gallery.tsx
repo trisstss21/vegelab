@@ -32,7 +32,7 @@ export function Gallery({ photos }: { photos: Photo[] }) {
         {photos.map((p, k) => (
           <li key={p.src} className={LAYOUT[k] ?? ""}>
             <button type="button" onClick={() => show(k)} className="group relative block overflow-hidden rounded-[22px] aspect-[4/3] h-full w-full overflow-hidden bg-ink sm:aspect-auto">
-              <Image src={p.src} alt={p.alt} fill sizes={k === 0 ? "(min-width:640px) 50vw, 100vw" : "(min-width:640px) 25vw, 50vw"} className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
+              <Image src={p.src} alt={p.alt} fill sizes={k === 0 ? "(min-width:640px) 50vw, 100vw" : "(min-width:640px) 25vw, 50vw"} quality={90} className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
               <span className="sr-only">Enlarge photo: {p.caption}</span>
             </button>
           </li>
@@ -48,7 +48,7 @@ export function Gallery({ photos }: { photos: Photo[] }) {
             </button>
           </div>
           <div className="relative min-h-0 flex-1" onClick={(e) => e.target === e.currentTarget && close()}>
-            {openNow && <Image key={cur.src} src={cur.src} alt={cur.alt} fill sizes="100vw" className="object-contain" />}
+            {openNow && <Image key={cur.src} src={cur.src} alt={cur.alt} fill sizes="100vw" quality={90} className="object-contain" />}
           </div>
           <div className="flex items-center justify-between gap-4 px-5 py-4">
             <button type="button" onClick={() => step(-1)} className={btn}>Previous</button>

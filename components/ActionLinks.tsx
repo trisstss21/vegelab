@@ -23,7 +23,7 @@ export function ActionTiles({ site }: { site: Site }) {
         const inner = (
           <>
             <span className={`relative block aspect-[4/5] overflow-hidden rounded-[22px] ${x.contain ? "bg-panel" : "bg-char"}`}>
-              <Image src={x.img} alt="" fill sizes="(min-width:1024px) 18vw, 45vw" className={`transition-transform duration-500 group-hover:scale-[1.04] ${x.contain ? "object-contain p-5" : "object-cover"}`} style={{ objectPosition: x.pos }} />
+              <Image src={x.img} alt="" fill sizes="(min-width:1024px) 18vw, 45vw" quality={90} className={`transition-transform duration-500 group-hover:scale-[1.04] ${x.contain ? "object-contain p-5" : "object-cover"}`} style={{ objectPosition: x.pos }} />
             </span>
             <span className="display mt-3 block rounded-full bg-leaf px-4 py-2.5 text-center text-[1.35rem] text-white transition-colors group-hover:bg-leaf-dark">{x.t}</span>
           </>

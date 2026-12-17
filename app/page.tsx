@@ -17,7 +17,7 @@ function StripCard({ item, cat }: { item: MenuItem; cat: string }) {
     <li className="w-[16.5rem] shrink-0 snap-start sm:w-[19rem]">
       <Link href={`/menu#${cat}`} className="group block">
         <span className="relative block aspect-[4/5] overflow-hidden rounded-[22px] bg-char">
-          <Image src={item.img!} alt={item.name} fill sizes="19rem" className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" style={{ objectPosition: item.focus }} />
+          <Image src={item.img!} alt={item.name} fill sizes="19rem" quality={90} className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" style={{ objectPosition: item.focus }} />
         </span>
         <span className="display mt-3 block text-[1.7rem] leading-none text-paper">{name}</span>
         <span className="price mt-1 block text-gold">RM {money(item.price)}</span>
@@ -53,12 +53,12 @@ export default async function Home() {
       <JsonLd site={site} />
 
       <section className="on-dark relative isolate overflow-hidden bg-char text-paper">
-        <div className="absolute inset-y-0 right-0 -z-10 w-full lg:w-[62%]">
-          <Image src={PHOTOS.star.src} alt={PHOTOS.star.alt} fill priority sizes="(min-width:1024px) 62vw, 100vw" className="object-cover object-center opacity-70 lg:opacity-100" />
-          <div className="absolute inset-0 bg-gradient-to-r from-char via-char/60 to-transparent lg:from-char lg:via-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-t from-char/90 via-transparent to-transparent lg:hidden" />
+        <div className="absolute inset-x-0 top-0 -z-10 h-[44%] lg:inset-y-0 lg:left-auto lg:right-0 lg:h-auto lg:w-[62%]">
+          <Image src="/images/photos/blt-burger-hero.webp" alt={PHOTOS.burger.alt} fill priority quality={90} sizes="(min-width:1024px) 62vw, 100vw" className="object-cover object-[50%_60%]" />
+          <div className="absolute inset-0 bg-gradient-to-r from-char/40 via-transparent to-transparent lg:from-char lg:via-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-char via-char/10 to-transparent lg:hidden" />
         </div>
-        <div className="wrap flex min-h-[34rem] flex-col justify-end py-14 lg:min-h-[40rem] lg:justify-center lg:py-20">
+        <div className="wrap flex min-h-[60rem] flex-col justify-end py-14 lg:min-h-[40rem] lg:justify-center lg:py-20">
           <p className="label rise text-bright">Vegetarian café · Cheras, Kuala Lumpur</p>
           <h1 className="display rise rise-2 mt-4 max-w-[11ch] text-[4.6rem] text-paper sm:text-[6.5rem] lg:text-[8.5rem]">Vegetarian food you’d order anyway.</h1>
           <p className="rise rise-3 mt-6 max-w-md text-lg leading-relaxed text-paper/85">
