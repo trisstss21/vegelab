@@ -4,20 +4,20 @@ import type { ReactNode } from "react";
 type Props = {
   href: string;
   children: ReactNode;
-  variant?: "sun" | "leaf" | "ink" | "paper";
+  variant?: "primary" | "outline" | "light" | "outline-light";
   className?: string;
   size?: "md" | "lg";
 };
 
 const styles = {
-  sun: "bg-sun text-ink",
-  leaf: "bg-leaf text-white",
-  ink: "bg-ink text-cream",
-  paper: "bg-white text-ink",
+  primary: "bg-accent text-white border border-accent hover:bg-accent-dark hover:border-accent-dark",
+  outline: "border border-ink text-ink hover:bg-ink hover:text-paper",
+  light: "bg-paper text-ink border border-paper hover:bg-white",
+  "outline-light": "border border-paper/60 text-paper hover:bg-paper hover:text-ink",
 };
 
-export function Button({ href, children, variant = "sun", size = "md", className = "" }: Props) {
-  const cls = `inline-flex items-center justify-center gap-2 rounded-full border-[2.5px] border-ink text-center font-extrabold tracking-wide shadow-[4px_4px_0_#17150f] transition-transform duration-150 hover:-translate-x-px hover:-translate-y-px hover:shadow-[6px_6px_0_#17150f] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none ${size === "lg" ? "min-h-14 px-8 text-lg" : "min-h-12 px-6 text-[0.95rem]"} ${styles[variant]} ${className}`;
+export function Button({ href, children, variant = "primary", size = "md", className = "" }: Props) {
+  const cls = `inline-flex items-center justify-center rounded-[3px] text-center font-semibold tracking-wide transition-colors duration-200 ${size === "lg" ? "min-h-14 px-8 text-base" : "min-h-12 px-6 text-[0.95rem]"} ${styles[variant]} ${className}`;
   if (/^(https?:|tel:|mailto:)/.test(href)) {
     const web = href.startsWith("http");
     return (

@@ -1,19 +1,18 @@
 import type { Tag } from "@/lib/types";
 
-const META: Record<Tag, { text: string; cls: string; mark: string }> = {
-  V: { text: "Vegan", cls: "bg-leaf text-white border-leaf", mark: "●" },
-  VO: { text: "Vegan option", cls: "bg-white text-leaf-dark border-leaf", mark: "" },
-  E: { text: "Egg", cls: "bg-white text-muted border-ink/30", mark: "" },
-  D: { text: "Dairy", cls: "bg-white text-muted border-ink/30", mark: "" },
-  S: { text: "Spicy", cls: "bg-white text-chilli border-chilli", mark: "▲" },
-  C: { text: "Chef’s pick", cls: "bg-sun text-ink border-ink", mark: "★" },
+const META: Record<Tag, { text: string; cls: string }> = {
+  V: { text: "Vegan", cls: "bg-accent text-white border-accent" },
+  VO: { text: "Vegan option", cls: "text-accent border-accent" },
+  E: { text: "Egg", cls: "text-muted border-line" },
+  D: { text: "Dairy", cls: "text-muted border-line" },
+  S: { text: "Spicy", cls: "text-chilli border-chilli/60" },
+  C: { text: "Chef’s pick", cls: "text-ink border-ink/50" },
 };
 
 export function DietTag({ tag }: { tag: Tag }) {
   const m = META[tag];
   return (
-    <span className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[0.66rem] font-extrabold uppercase tracking-wider ${m.cls}`}>
-      {m.mark && <span aria-hidden="true">{m.mark}</span>}
+    <span className={`inline-flex items-center rounded-[2px] border px-1.5 py-0.5 text-[0.66rem] font-semibold uppercase tracking-wider ${m.cls}`}>
       {m.text}
     </span>
   );

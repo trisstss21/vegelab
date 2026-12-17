@@ -68,8 +68,8 @@
     "reserve": "https://reserve.oddle.me/en_MY/vegelab",
     "order": "https://vegelab.oddle.me/en_MY",
     "vegHub": "https://order.veg-hub.com/vendor/vegelab",
-    "directions": "https://www.google.com/maps/dir/?api=1&destination=3.076127,101.743134",
-    "googleMaps": "https://www.google.com/maps/place/?q=place_id:ChIJKybbdmI1zDER0RzD6s1Fxnk",
+    "directions": "https://www.google.com/maps/dir/?api=1&destination=Vegelab%20Cheras&destination_place_id=ChIJKybbdmI1zDER0RzD6s1Fxnk",
+    "googleMaps": "https://www.google.com/maps/search/?api=1&query=Vegelab%20Cheras&query_place_id=ChIJKybbdmI1zDER0RzD6s1Fxnk",
     "googleListing": "https://g.page/Vegelab"
   },
   "rating": {

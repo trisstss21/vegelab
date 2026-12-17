@@ -1,56 +1,45 @@
 @import "tailwindcss";
-@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource/instrument-serif/400.css";
+@import "@fontsource/instrument-serif/400-italic.css";
 @import "@fontsource-variable/hanken-grotesk";
 
-/* Vegelab design system
-   Primary   leaf green  (brand, secondary actions, vegan marks)
-   Secondary golden sun  (main buttons, price pills, highlights)
-   Accent    chilli red  (spicy only, used sparingly)
-   Base      warm cream, with butter as a lighter panel colour
-   Text      ink (charcoal)                                           */
+/* Vegelab design system (one accent, two fonts, used the same way everywhere)
+   Base      paper (page), panel (alternate sections), white (cards)
+   Text      ink, muted
+   Accent    leaf green: primary buttons, vegan marks, small labels
+   Dark      char: footer and the visit section
+   Spicy     chilli, used only for the spicy tag
+   Fonts     Instrument Serif: page and section headings only
+             Hanken Grotesk: everything else                                */
 @theme {
-  --color-cream: #fff6e0;
-  --color-butter: #ffe9a3;
-  --color-sun: #ffc61a;
-  --color-sun-dark: #f2b000;
-  --color-leaf: #1f9d4c;
-  --color-leaf-dark: #167a3a;
-  --color-forest: #0f3d24;
-  --color-ink: #17150f;
-  --color-muted: #5f5846;
-  --color-chilli: #e5412d;
-  --font-display: "Bricolage Grotesque Variable", "Arial Black", sans-serif;
+  --color-paper: #f7f3ea;
+  --color-panel: #eee7d7;
+  --color-ink: #1f1b16;
+  --color-muted: #6a6154;
+  --color-line: rgb(31 27 22 / 0.16);
+  --color-accent: #2f6b3f;
+  --color-accent-dark: #245532;
+  --color-char: #12100d;
+  --color-chilli: #b23a2a;
+  --font-display: "Instrument Serif", "Times New Roman", serif;
   --font-sans: "Hanken Grotesk Variable", system-ui, sans-serif;
 }
 
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-body { background: var(--color-cream); color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
-:focus-visible { outline: 3px solid var(--color-leaf); outline-offset: 3px; }
-.on-dark :focus-visible, .on-leaf :focus-visible { outline-color: var(--color-sun); }
-::selection { background: var(--color-sun); color: var(--color-ink); }
+body { background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+.on-dark :focus-visible { outline-color: var(--color-paper); }
+::selection { background: var(--color-accent); color: #fff; }
 
-.wrap { width: min(100% - 2.5rem, 78rem); margin-inline: auto; }
-.display { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.035em; line-height: 0.95; font-variation-settings: "wdth" 90; }
-.label { font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 800; }
+.wrap { width: min(100% - 2.5rem, 76rem); margin-inline: auto; }
+.display { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.015em; line-height: 1.02; }
+.label { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; }
 .price { font-variant-numeric: tabular-nums; }
 
-/* Pop surfaces: thick outline plus offset shadow */
-@layer components {
-.pop { border: 2.5px solid var(--color-ink); border-radius: 1.1rem; box-shadow: 5px 5px 0 var(--color-ink); background: #fff; overflow: hidden; }
-.pop-sm { border: 2px solid var(--color-ink); border-radius: 0.8rem; box-shadow: 3px 3px 0 var(--color-ink); }
-.rule-thick { border-top: 3px solid var(--color-ink); }
-}
-
-/* Scalloped divider between sections: set --from and --to colours */
-.scallop { height: 22px; background:
-  radial-gradient(circle at 14px 0, var(--from) 13px, transparent 14px) 0 0 / 28px 22px repeat-x, var(--to); }
-
-@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 .rise { animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 .rise-2 { animation-delay: 0.1s; } .rise-3 { animation-delay: 0.2s; }
-@keyframes marquee { to { transform: translateX(-50%); } }
-.marquee-track { display: flex; width: max-content; animation: marquee 32s linear infinite; }
-@media (prefers-reduced-motion: reduce) { .rise { animation: none; } .marquee-track { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .rise { animation: none; } }
 
-dialog::backdrop { background: rgb(23 21 15 / 0.94); }
+dialog::backdrop { background: rgb(18 16 13 / 0.94); }
