@@ -9,7 +9,7 @@ const money = (n: number) => n.toFixed(2);
 function PriceStack({ item }: { item: MenuItem }) {
   return (
     <div className="price shrink-0 text-right leading-tight">
-      <p className="font-semibold">RM {money(item.price)}</p>
+      <p className="display text-[1.7rem] leading-none text-leaf">RM {money(item.price)}</p>
       {item.price2 !== undefined && <p className="mt-0.5 text-xs text-muted">{item.price2Label} {money(item.price2)}</p>}
     </div>
   );
@@ -19,7 +19,7 @@ function Card({ item }: { item: MenuItem }) {
   const real = Boolean(item.img);
   const src = item.img ?? item.photo!;
   return (
-    <li className="flex flex-col overflow-hidden rounded-[3px] border border-line bg-white">
+    <li className="flex flex-col overflow-hidden rounded-[22px] bg-white shadow-[0_1px_0_var(--color-line),0_0_0_1px_var(--color-line)]">
       <div className={`relative aspect-[4/3] ${real ? "bg-char" : "bg-panel"}`}>
         <Image
           src={src}
@@ -32,10 +32,10 @@ function Card({ item }: { item: MenuItem }) {
       </div>
       <div className="flex flex-1 flex-col p-4">
         <div className="flex items-start justify-between gap-4">
-          <h3 className="text-lg font-semibold leading-snug">{item.name}</h3>
+          <h3 className="display text-[1.7rem] leading-none text-forest">{item.name}</h3>
           <PriceStack item={item} />
         </div>
-        {item.badge && <p className="mt-1 text-sm text-accent">{item.badge}</p>}
+        {item.badge && <p className="mt-1 text-sm font-semibold text-leaf-dark">{item.badge}</p>}
         {item.note && <p className="mt-1 text-sm text-muted">{item.note}</p>}
         {item.tags.length > 0 && (
           <p className="mt-3 flex flex-wrap gap-1.5">{item.tags.map((t) => <DietTag key={t} tag={t} />)}</p>
@@ -50,7 +50,7 @@ function Row({ item }: { item: MenuItem }) {
   return (
     <li className="flex items-start justify-between gap-4 border-b border-line py-4">
       <div>
-        <h3 className="font-semibold leading-snug"><span className="mr-2 text-xs font-medium text-muted">{item.code}</span>{item.name}</h3>
+        <h3 className="font-bold leading-snug text-forest"><span className="mr-2 text-xs font-medium text-muted">{item.code}</span>{item.name}</h3>
         {item.note && <p className="text-sm text-muted">{item.note}</p>}
         {item.tags.length > 0 && <p className="mt-1.5 flex flex-wrap gap-1.5">{item.tags.map((t) => <DietTag key={t} tag={t} />)}</p>}
       </div>
@@ -85,11 +85,11 @@ export function MenuBrowser({ categories, currency }: { categories: MenuCategory
 
   const count = shown.reduce((s, c) => s + c.items.length, 0);
   const chip = (on: boolean) =>
-    `min-h-11 whitespace-nowrap rounded-[3px] border px-4 text-sm font-semibold transition-colors ${on ? "border-ink bg-ink text-paper" : "border-line bg-white hover:border-ink"}`;
+    `min-h-11 whitespace-nowrap rounded-full border-2 px-5 text-sm font-bold transition-colors ${on ? "border-leaf bg-leaf text-white" : "border-leaf/30 bg-white text-leaf-dark hover:border-leaf"}`;
 
   return (
     <div>
-      <div className="sticky top-16 z-30 -mx-5 border-b border-line bg-paper/95 px-5 py-3 backdrop-blur sm:mx-0 sm:px-0">
+      <div className="sticky top-[4.5rem] z-30 -mx-5 border-b border-line bg-paper/95 px-5 py-3 backdrop-blur sm:mx-0 sm:px-0">
         <div role="group" aria-label="Menu categories" className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 sm:mx-0 sm:flex-wrap sm:px-0">
           <button type="button" aria-pressed={cat === "all"} className={chip(cat === "all")} onClick={() => pick("all")}>All</button>
           {categories.map((c) => (
@@ -110,8 +110,8 @@ export function MenuBrowser({ categories, currency }: { categories: MenuCategory
         const without = c.items.filter((i) => !i.img && !i.photo);
         return (
           <section key={c.id} id={c.id} aria-labelledby={`h-${c.id}`} className="scroll-mt-48 pt-14">
-            <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-2 border-b border-ink pb-3">
-              <h2 id={`h-${c.id}`} className="display text-4xl sm:text-5xl">{c.name}</h2>
+            <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-2 border-b-2 border-leaf pb-3">
+              <h2 id={`h-${c.id}`} className="display text-5xl text-leaf sm:text-6xl">{c.name}</h2>
               {c.note && <p className="max-w-md text-sm text-muted">{c.note}</p>}
             </div>
             {withPhoto.length > 0 && (

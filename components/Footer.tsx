@@ -3,30 +3,30 @@ import Link from "next/link";
 import type { Site } from "@/lib/types";
 
 export function Footer({ site }: { site: Site }) {
-  const link = "underline-offset-4 hover:underline";
+  const link = "underline-offset-4 hover:text-gold hover:underline";
   return (
-    <footer className="on-dark bg-char text-paper">
+    <footer className="on-dark bg-forest text-paper">
       <div className="wrap grid gap-12 py-16 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
-          <Image src="/images/logo.png" alt="Vegelab" width={72} height={72} className="h-[4.5rem] w-[4.5rem]" />
-          <p className="display mt-5 max-w-sm text-3xl">{site.tagline}</p>
-          <p className="mt-4 max-w-sm text-sm text-paper/60">Vegetarian café. No onion, no garlic in any dish. Not halal certified.</p>
+          <Image src="/images/logo.png" alt="Vegelab" width={80} height={80} className="h-20 w-20" />
+          <p className="display mt-5 max-w-sm text-4xl text-gold">{site.tagline}</p>
+          <p className="mt-4 max-w-sm text-sm text-paper/65">Vegetarian café. No onion, no garlic in any dish. Not halal certified.</p>
         </div>
         <div>
-          <p className="label text-paper/50">Find us</p>
-          <address className="mt-4 not-italic leading-relaxed text-paper/85">
+          <p className="label text-bright">Find us</p>
+          <address className="mt-4 not-italic leading-relaxed text-paper/90">
             {site.address.lines.map((l) => <span key={l} className="block">{l}</span>)}
           </address>
-          <p className="mt-4 text-paper/85">
+          <p className="mt-4 text-paper/90">
             <a className={`block ${link}`} href={`tel:${site.phone.mobile}`}>{site.phone.mobileDisplay}</a>
             <a className={`block ${link}`} href={`tel:${site.phone.landline}`}>{site.phone.landlineDisplay}</a>
             <a className={`block ${link}`} href={`mailto:${site.email}`}>{site.email}</a>
           </p>
         </div>
         <div>
-          <p className="label text-paper/50">Explore</p>
-          <ul className="mt-4 space-y-2 text-paper/85">
-            <li><Link className={link} href="/menu">Menu</Link></li>
+          <p className="label text-bright">Explore</p>
+          <ul className="mt-4 space-y-2 text-paper/90">
+            <li><Link className={link} href="/menu">Our menu</Link></li>
             <li><Link className={link} href="/cakes">Cakes</Link></li>
             <li><Link className={link} href="/about">About</Link></li>
             <li><Link className={link} href="/contact">Hours and directions</Link></li>

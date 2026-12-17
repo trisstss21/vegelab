@@ -1,31 +1,35 @@
+import Image from "next/image";
 import { Button } from "./Button";
 import type { Site } from "@/lib/types";
+import { PHOTOS } from "@/lib/photos";
 
 export const cakeEnquiryLink = (site: Site) =>
   `${site.whatsapp}?text=${encodeURIComponent("Hi Vegelab, I'd like to enquire about a whole cake / party pack. ")}`;
 
-/** The five core actions as a quiet row of links. */
+/** The five core actions as photo tiles. */
 export function ActionTiles({ site }: { site: Site }) {
   const tiles = [
-    { h: site.links.reserve, t: "Reserve a table", d: "Pick a date and time" },
-    { h: site.links.order, t: "Order online", d: "Delivery or pickup" },
-    { h: "/menu", t: "Explore our menu", d: "Every dish and price" },
-    { h: cakeEnquiryLink(site), t: "Whole cakes", d: "Enquire on WhatsApp" },
-    { h: site.whatsapp, t: "WhatsApp us", d: site.phone.mobileDisplay },
+    { h: site.links.reserve, t: "Reserve a table", img: PHOTOS.breakfast.src, pos: "50% 50%" },
+    { h: site.links.order, t: "Order online", img: PHOTOS.chezzy.src, pos: "55% 50%" },
+    { h: "/menu", t: "Explore our menu", img: PHOTOS.thai.src, pos: "50% 50%" },
+    { h: cakeEnquiryLink(site), t: "Whole cakes", img: "/images/cakes/wheel.webp", pos: "50% 50%", contain: true },
+    { h: site.whatsapp, t: "WhatsApp us", img: PHOTOS.burger.src, pos: "35% 50%" },
   ];
   return (
-    <ul className="grid grid-cols-2 border-l border-t border-line lg:grid-cols-5">
+    <ul className="grid grid-cols-2 gap-4 lg:grid-cols-5">
       {tiles.map((x, i) => {
         const ext = x.h.startsWith("http");
-        const cls = `group flex h-full min-h-28 flex-col justify-between border-b border-r border-line p-5 transition-colors hover:bg-white ${i === 4 ? "col-span-2 lg:col-span-1" : ""}`;
+        const cls = "group block";
         const inner = (
           <>
-            <span className="display text-[1.7rem]">{x.t}</span>
-            <span className="mt-4 flex items-center justify-between text-sm text-muted">{x.d}<span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span></span>
+            <span className={`relative block aspect-[4/5] overflow-hidden rounded-[22px] ${x.contain ? "bg-panel" : "bg-char"}`}>
+              <Image src={x.img} alt="" fill sizes="(min-width:1024px) 18vw, 45vw" className={`transition-transform duration-500 group-hover:scale-[1.04] ${x.contain ? "object-contain p-5" : "object-cover"}`} style={{ objectPosition: x.pos }} />
+            </span>
+            <span className="display mt-3 block rounded-full bg-leaf px-4 py-2.5 text-center text-[1.35rem] text-white transition-colors group-hover:bg-leaf-dark">{x.t}</span>
           </>
         );
         return (
-          <li key={x.t} className={i === 4 ? "col-span-2 lg:col-span-1" : ""}>
+          <li key={x.t} className={i === 4 ? "col-span-2 mx-auto w-1/2 lg:col-span-1 lg:mx-0 lg:w-auto" : ""}>
             {ext ? <a className={cls} href={x.h} target="_blank" rel="noopener noreferrer">{inner}<span className="sr-only"> (opens in a new tab)</span></a>
               : <a className={cls} href={x.h}>{inner}</a>}
           </li>

@@ -1,45 +1,48 @@
 @import "tailwindcss";
-@import "@fontsource/instrument-serif/400.css";
-@import "@fontsource/instrument-serif/400-italic.css";
+@import "@fontsource/bebas-neue/400.css";
 @import "@fontsource-variable/hanken-grotesk";
 
-/* Vegelab design system (one accent, two fonts, used the same way everywhere)
-   Base      paper (page), panel (alternate sections), white (cards)
-   Text      ink, muted
-   Accent    leaf green: primary buttons, vegan marks, small labels
-   Dark      char: footer and the visit section
-   Spicy     chilli, used only for the spicy tag
-   Fonts     Instrument Serif: page and section headings only
-             Hanken Grotesk: everything else                                */
+/* Vegelab design system
+   Fonts    Bebas Neue (condensed capitals): hero, section titles, dish and cake names, prices
+            Hanken Grotesk: all body text, buttons, labels
+   Colours  paper   page background
+            leaf    brand green: headlines, primary buttons
+            forest  deep green bands, cards and footer
+            gold    from the logo, used sparingly on dark backgrounds
+            ink     body text, char: hero black (matches the pizza photo)  */
 @theme {
-  --color-paper: #f7f3ea;
-  --color-panel: #eee7d7;
-  --color-ink: #1f1b16;
-  --color-muted: #6a6154;
-  --color-line: rgb(31 27 22 / 0.16);
-  --color-accent: #2f6b3f;
-  --color-accent-dark: #245532;
-  --color-char: #12100d;
+  --color-paper: #f6f3ec;
+  --color-panel: #ece6d6;
+  --color-ink: #1c1913;
+  --color-muted: #675f52;
+  --color-line: rgb(28 25 19 / 0.14);
+  --color-leaf: #1f8f4a;
+  --color-leaf-dark: #17713a;
+  --color-bright: #5fcf86;
+  --color-forest: #0b3b22;
+  --color-gold: #d7b46c;
+  --color-char: #010206;
   --color-chilli: #b23a2a;
-  --font-display: "Instrument Serif", "Times New Roman", serif;
+  --font-display: "Bebas Neue", "Arial Narrow", sans-serif;
   --font-sans: "Hanken Grotesk Variable", system-ui, sans-serif;
 }
 
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body { background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
-:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
-.on-dark :focus-visible { outline-color: var(--color-paper); }
-::selection { background: var(--color-accent); color: #fff; }
+:focus-visible { outline: 3px solid var(--color-leaf); outline-offset: 3px; }
+.on-dark :focus-visible { outline-color: var(--color-bright); }
+::selection { background: var(--color-leaf); color: #fff; }
 
 .wrap { width: min(100% - 2.5rem, 76rem); margin-inline: auto; }
-.display { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.015em; line-height: 1.02; }
-.label { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; }
+.display { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; letter-spacing: 0.01em; line-height: 0.95; }
+.label { font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; }
 .price { font-variant-numeric: tabular-nums; }
+.scroll-row { scrollbar-width: thin; scrollbar-color: var(--color-bright) transparent; }
 
-@keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 .rise { animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 .rise-2 { animation-delay: 0.1s; } .rise-3 { animation-delay: 0.2s; }
 @media (prefers-reduced-motion: reduce) { .rise { animation: none; } }
 
-dialog::backdrop { background: rgb(18 16 13 / 0.94); }
+dialog::backdrop { background: rgb(1 2 6 / 0.94); }

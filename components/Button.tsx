@@ -10,14 +10,14 @@ type Props = {
 };
 
 const styles = {
-  primary: "bg-accent text-white border border-accent hover:bg-accent-dark hover:border-accent-dark",
-  outline: "border border-ink text-ink hover:bg-ink hover:text-paper",
-  light: "bg-paper text-ink border border-paper hover:bg-white",
-  "outline-light": "border border-paper/60 text-paper hover:bg-paper hover:text-ink",
+  primary: "bg-leaf text-white border-2 border-leaf hover:bg-leaf-dark hover:border-leaf-dark",
+  outline: "border-2 border-leaf text-leaf-dark hover:bg-leaf hover:text-white",
+  light: "bg-paper text-forest border-2 border-paper hover:bg-white hover:border-white",
+  "outline-light": "border-2 border-paper/70 text-paper hover:bg-paper hover:text-forest",
 };
 
 export function Button({ href, children, variant = "primary", size = "md", className = "" }: Props) {
-  const cls = `inline-flex items-center justify-center rounded-[3px] text-center font-semibold tracking-wide transition-colors duration-200 ${size === "lg" ? "min-h-14 px-8 text-base" : "min-h-12 px-6 text-[0.95rem]"} ${styles[variant]} ${className}`;
+  const cls = `inline-flex items-center justify-center rounded-full text-center font-bold tracking-wide transition-colors duration-200 ${size === "lg" ? "min-h-14 px-9 text-base" : "min-h-12 px-7 text-[0.95rem]"} ${styles[variant]} ${className}`;
   if (/^(https?:|tel:|mailto:)/.test(href)) {
     const web = href.startsWith("http");
     return (
