@@ -1,0 +1,88 @@
+{
+  "name": "Vegelab",
+  "tagline": "Love Food, Love Lives, Love our Planet.",
+  "description": "Vegetarian café and cake bar in Cheras, Kuala Lumpur. Pizza, pasta, burgers, rice dishes and cakes baked in-house. No onion, no garlic in any dish.",
+  "opened": "June 2019",
+  "address": {
+    "lines": [
+      "G-03, Maxim Alam Damai",
+      "Tmn Len Sen, 43 Jalan 9",
+      "Cheras, 56000 Kuala Lumpur"
+    ],
+    "oneLine": "G-03, Maxim Alam Damai, Tmn Len Sen, 43 Jalan 9, Cheras, 56000 Kuala Lumpur",
+    "lat": 3.076127,
+    "lng": 101.743134
+  },
+  "timezone": "Asia/Kuala_Lumpur",
+  "hours": [
+    {
+      "day": "Monday",
+      "open": "10:30",
+      "close": "21:30"
+    },
+    {
+      "day": "Tuesday",
+      "open": "10:30",
+      "close": "21:30"
+    },
+    {
+      "day": "Wednesday",
+      "closed": true
+    },
+    {
+      "day": "Thursday",
+      "open": "10:30",
+      "close": "21:30"
+    },
+    {
+      "day": "Friday",
+      "open": "10:30",
+      "close": "21:30"
+    },
+    {
+      "day": "Saturday",
+      "open": "09:30",
+      "close": "21:30"
+    },
+    {
+      "day": "Sunday",
+      "open": "09:30",
+      "close": "21:30"
+    }
+  ],
+  "hoursNote": "Breakfast dishes are served 10am to 5:30pm.",
+  "phone": {
+    "mobile": "+60133658336",
+    "mobileDisplay": "013-365 8336",
+    "landline": "+60328562828",
+    "landlineDisplay": "03-2856 2828",
+    "note": "Call to book a table: 03-2856 2828"
+  },
+  "whatsapp": "https://wa.me/60133658336",
+  "email": "info@vegelab.com.my",
+  "social": {
+    "facebook": "https://www.facebook.com/Vegelab-338906923426734/",
+    "instagram": "https://www.instagram.com/vegelab_cafe/"
+  },
+  "links": {
+    "reserve": "https://reserve.oddle.me/en_MY/vegelab",
+    "order": "https://vegelab.oddle.me/en_MY",
+    "vegHub": "https://order.veg-hub.com/vendor/vegelab",
+    "directions": "https://www.google.com/maps/dir/?api=1&destination=3.076127,101.743134",
+    "googleMaps": "https://www.google.com/maps/place/?q=place_id:ChIJKybbdmI1zDER0RzD6s1Fxnk",
+    "googleListing": "https://g.page/Vegelab"
+  },
+  "rating": {
+    "value": "4.6",
+    "count": 518,
+    "source": "Google",
+    "note": "Update when you like"
+  },
+  "facts": {
+    "noOnionGarlic": true,
+    "halalCertified": false,
+    "serviceCharge": "8% service charge applies.",
+    "wifi": "Free Wi-Fi"
+  },
+  "cakePreorder": "Whole cakes and party packs: please order 3 to 7 days ahead."
+}

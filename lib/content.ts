@@ -1,0 +1,33 @@
+import siteLocal from "@/content/site.json";
+import menuLocal from "@/content/menu.json";
+import type { Menu, Site } from "./types";
+
+// Content lives in /content. If CONTENT_BASE_URL is set, the same two files are
+// fetched from there (refreshed about every 5 minutes) and the bundled copy is
+// the fallback if that request fails.
+async function load<T>(file: string, fallback: unknown): Promise<T> {
+  const base = process.env.CONTENT_BASE_URL;
+  if (!base) return fallback as T;
+  try {
+    const res = await fetch(`${base.replace(/\/$/, "")}/${file}`, { next: { revalidate: 300 } });
+    if (!res.ok) throw new Error(String(res.status));
+    return (await res.json()) as T;
+  } catch {
+    return fallback as T;
+  }
+}
+
+export const getSite = () => load<Site>("site.json", siteLocal);
+export const getMenu = () => load<Menu>("menu.json", menuLocal);
+
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, "");
+
+export const money = (n: number) => n.toFixed(2);
+
+export function findItem(menu: Menu, code: string) {
+  for (const c of menu.categories) {
+    const i = c.items.find((x) => x.code === code);
+    if (i) return i;
+  }
+  return undefined;
+}

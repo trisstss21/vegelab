@@ -1,0 +1,42 @@
+export type Tag = "V" | "VO" | "E" | "D" | "S" | "C";
+export type MenuItem = {
+  code: string;
+  name: string;
+  price: number;
+  tags: Tag[];
+  price2?: number;
+  price2Label?: string;
+  note?: string;
+  photo?: string;
+  img?: string;
+  focus?: string;
+  badge?: string;
+  check?: string;
+};
+export type MenuCategory = {
+  id: string;
+  name: string;
+  kind: "food" | "drink";
+  note?: string;
+  items: MenuItem[];
+};
+export type Menu = { currency: string; updated: string; source: string; categories: MenuCategory[] };
+export type Hours = { day: string; open?: string; close?: string; closed?: boolean };
+export type Site = {
+  name: string;
+  tagline: string;
+  description: string;
+  opened: string;
+  address: { lines: string[]; oneLine: string; lat: number; lng: number };
+  timezone: string;
+  hours: Hours[];
+  hoursNote: string;
+  phone: { mobile: string; mobileDisplay: string; landline: string; landlineDisplay: string };
+  whatsapp: string;
+  email: string;
+  social: { facebook: string; instagram: string };
+  links: { reserve: string; order: string; vegHub: string; directions: string; googleMaps: string; googleListing?: string };
+  rating: { value: string; count: number; source: string };
+  facts: { noOnionGarlic: boolean; halalCertified: boolean; serviceCharge: string; wifi?: string };
+  cakePreorder: string;
+};
