@@ -53,14 +53,14 @@ export default async function Home() {
       <JsonLd site={site} />
 
       <section className="on-dark relative isolate overflow-hidden bg-char text-paper">
-        <div className="absolute inset-x-0 top-0 -z-10 h-[44%] lg:inset-y-0 lg:left-auto lg:right-0 lg:h-auto lg:w-[62%]">
-          <Image src="/images/photos/blt-burger-hero-v2.webp" alt={PHOTOS.burger.alt} fill priority quality={90} sizes="(min-width:1024px) 62vw, 100vw" className="object-cover object-[50%_60%]" />
-          <div className="absolute inset-0 bg-gradient-to-r from-char/40 via-transparent to-transparent lg:from-char lg:via-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-t from-char via-char/10 to-transparent lg:hidden" />
+        <div className="absolute inset-x-0 top-0 -z-10 h-[19rem] sm:h-[27rem] lg:inset-y-0 lg:left-auto lg:right-0 lg:h-auto lg:w-[62%]">
+          <Image src="/images/photos/table-spread-1600.webp" alt="A table of Vegelab dishes seen from above, with two people sharing the Big Mama breakfast plate in the middle" fill priority quality={90} sizes="(min-width:1024px) 62vw, 100vw" className="object-cover object-[40%_50%] lg:object-[45%_100%]" />
+          <div className="absolute inset-y-0 -left-px right-0 hidden bg-gradient-to-r from-char via-char/35 via-40% to-transparent to-75% lg:block" />
+          <div className="absolute inset-0 bg-gradient-to-t from-char to-transparent to-35% lg:hidden" />
         </div>
-        <div className="wrap flex min-h-[60rem] flex-col justify-end py-14 lg:min-h-[40rem] lg:justify-center lg:py-20">
+        <div className="wrap flex flex-col pb-14 pt-[18.5rem] sm:pt-[26.5rem] lg:min-h-[40rem] lg:justify-center lg:py-20">
           <p className="label rise text-bright">Vegetarian café · Cheras, Kuala Lumpur</p>
-          <h1 className="display rise rise-2 mt-4 max-w-[11ch] text-[4.6rem] text-paper sm:text-[6.5rem] lg:text-[8.5rem]">Vegetarian food you’d order anyway.</h1>
+          <h1 className="display rise rise-2 mt-4 max-w-[7em] text-[3.65rem] text-paper sm:text-[6.5rem] lg:text-[7rem]">Vegetarian food you’d order anyway.</h1>
           <p className="rise rise-3 mt-6 max-w-md text-lg leading-relaxed text-paper/85">
             Pizza, pasta, burgers, rice plates and cakes baked in-house. No onion or garlic in any dish.
           </p>
