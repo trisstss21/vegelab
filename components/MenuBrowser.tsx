@@ -96,9 +96,20 @@ export function MenuBrowser({ categories, currency }: { categories: MenuCategory
             <button key={c.id} type="button" aria-pressed={cat === c.id} className={chip(cat === c.id)} onClick={() => pick(c.id)}>{c.name}</button>
           ))}
         </div>
-        <div className="mt-2 flex flex-wrap items-center gap-2">
-          <button type="button" aria-pressed={vegan} className={chip(vegan)} onClick={() => setVegan(!vegan)}>Vegan or vegan option</button>
-          <button type="button" aria-pressed={chef} className={chip(chef)} onClick={() => setChef(!chef)}>Chef’s picks</button>
+        <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-line pt-3">
+          <span className="label text-muted">Show only</span>
+          {[
+            { on: vegan, set: () => setVegan(!vegan), text: "Vegan" },
+            { on: chef, set: () => setChef(!chef), text: "Chef’s picks" },
+          ].map((f) => (
+            <button key={f.text} type="button" role="switch" aria-checked={f.on} onClick={f.set}
+              className={`flex min-h-10 items-center gap-2 rounded-lg border px-3 text-sm font-semibold transition-colors ${f.on ? "border-forest bg-forest text-paper" : "border-line bg-white text-ink hover:border-forest"}`}>
+              <span aria-hidden="true" className={`flex h-[1.15rem] w-[1.15rem] items-center justify-center rounded-[4px] border ${f.on ? "border-bright bg-bright text-forest" : "border-muted/60 bg-white"}`}>
+                {f.on && <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M2.5 6.5l2.5 2.5 4.5-5.5" /></svg>}
+              </span>
+              {f.text}
+            </button>
+          ))}
           <p className="ml-auto text-sm text-muted" role="status" aria-live="polite">{count} {count === 1 ? "item" : "items"}</p>
         </div>
       </div>
