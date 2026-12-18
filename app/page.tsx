@@ -1,30 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ActionTiles, PrimaryActions, cakeEnquiryLink } from "@/components/ActionLinks";
+import { ActionTiles, cakeEnquiryLink } from "@/components/ActionLinks";
 import { Button } from "@/components/Button";
 import { Gallery } from "@/components/Gallery";
 import { JsonLd } from "@/components/JsonLd";
+import { Reviews } from "@/components/Reviews";
 import { OpenStatus } from "@/components/OpenStatus";
-import { clock, findItem, getMenu, getSite, money } from "@/lib/content";
+import { clock, getMenu, getSite } from "@/lib/content";
 import { GALLERY, PHOTOS } from "@/lib/photos";
-import type { MenuItem } from "@/lib/types";
 
 export const revalidate = 300;
-
-function StripCard({ item, cat }: { item: MenuItem; cat: string }) {
-  const name = item.name.replace(/, Black Pepper Sauce/, "").replace("Plant-Based Chicken Chop Chezzy Tomato Rice", "Chezzy Tomato Rice");
-  return (
-    <li className="w-[16.5rem] shrink-0 snap-start sm:w-[19rem]">
-      <Link href={`/menu#${cat}`} className="group block">
-        <span className="relative block aspect-[4/5] overflow-hidden rounded-[22px] bg-char">
-          <Image src={item.img!} alt={item.name} fill sizes="19rem" quality={90} className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" style={{ objectPosition: item.focus }} />
-        </span>
-        <span className="display mt-3 block text-[1.7rem] leading-none text-paper">{name}</span>
-        <span className="price mt-1 block text-gold">RM {money(item.price)}</span>
-      </Link>
-    </li>
-  );
-}
 
 function Icon({ d }: { d: string }) {
   return (
@@ -37,9 +22,6 @@ function Icon({ d }: { d: string }) {
 export default async function Home() {
   const [site, menu] = await Promise.all([getSite(), getMenu()]);
   const dishCount = menu.categories.filter((c) => c.kind === "food").reduce((n, c) => n + c.items.length, 0);
-  const get = (c: string) => findItem(menu, c)!;
-  const cakes = ["F1", "F2", "F5", "F7"].map((c) => findItem(menu, c)).filter(Boolean) as MenuItem[];
-  const picks: [string, string][] = [["Z3", "pizza"], ["E3", "burgers"], ["P3", "pasta"], ["R8", "rice"], ["M1", "steak"], ["R2", "rice"], ["A4", "appetizers"], ["M3", "steak"]];
   const catIcons = menu.categories.filter((c) => c.kind === "food").map((c) => ({ c, it: c.items.find((i) => i.photo) })).filter((x) => x.it);
   const why = [
     { t: "No onion, no garlic", d: "In every single dish, always.", i: "M12 3a9 9 0 100 18 9 9 0 000-18zM5.6 5.6l12.8 12.8" },
@@ -105,60 +87,32 @@ export default async function Home() {
         <div className="mt-10 text-center"><Button href="/menu" size="lg">Explore Our Menu</Button></div>
       </section>
 
-      <section className="on-dark bg-forest py-16 text-paper md:py-24" aria-labelledby="picks">
-        <div className="wrap">
-          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-            <h2 id="picks" className="display text-[3.2rem] text-bright sm:text-7xl">Start here</h2>
-            <Link href="/menu" className="text-sm font-bold underline underline-offset-4">Full menu</Link>
-          </div>
-          <ul className="scroll-row -mx-5 flex snap-x gap-5 overflow-x-auto px-5 pb-4">
-            {picks.map(([c, cat]) => <StripCard key={c} item={get(c)} cat={cat} />)}
-          </ul>
-        </div>
+      <section className="on-dark overflow-hidden bg-char py-16 text-paper md:py-24" aria-labelledby="gallery">
+        <Gallery photos={GALLERY} title="What’s on the table" />
       </section>
 
-      <section className="py-16 md:py-24" aria-labelledby="cakes">
-        <div className="wrap">
-          <h2 id="cakes" className="display text-center text-[3.2rem] text-leaf sm:text-7xl lg:text-[5.5rem]">Cakes, baked here</h2>
-          <p className="mx-auto mt-4 max-w-xl text-center text-lg text-muted">
-            Cheesecakes, carrot cake and dark chocolate by the slice. Eggless and vegan cakes too. Whole cakes and party packs on pre-order.
-          </p>
-          <ul className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {cakes.map((c) => (
-              <li key={c.code} className="flex flex-col overflow-hidden rounded-[22px] bg-white shadow-[0_0_0_1px_var(--color-line)]">
-                <div className="relative aspect-square bg-panel">
-                  <Image src={c.card ?? c.photo!} alt={c.name} fill sizes="(min-width:1024px) 22vw, (min-width:640px) 45vw, 90vw" className={c.card ? "object-cover" : "object-contain p-8"} />
-                </div>
-                <div className="flex flex-1 flex-col p-5">
-                  <h3 className="display text-[1.7rem] leading-none text-forest">{c.name}</h3>
-                  {c.badge && <p className="mt-2 text-sm font-semibold text-leaf-dark">{c.badge}</p>}
-                  <p className="display mt-auto pt-3 text-[1.7rem] text-leaf">RM {money(c.price)}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-          <div className="mt-10 flex flex-wrap justify-center gap-3">
-            <Button href="/cakes" size="lg">See all cakes</Button>
-            <Button href={cakeEnquiryLink(site)} variant="outline" size="lg">Enquire About Whole Cakes</Button>
+      <section className="wrap py-16 md:py-24" aria-labelledby="cakes">
+        <div className="grid items-center gap-10 rounded-[22px] bg-panel p-8 sm:p-12 md:grid-cols-[1.2fr_1fr] lg:p-16">
+          <div>
+            <h2 id="cakes" className="display text-[3.2rem] text-leaf sm:text-7xl">Cakes, baked here</h2>
+            <p className="mt-4 max-w-lg text-lg text-muted">
+              Cheesecakes, carrot cake and dark chocolate by the slice. Eggless and vegan cakes too. Whole cakes and party packs on pre-order.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button href="/cakes" size="lg">See all cakes</Button>
+              <Button href={cakeEnquiryLink(site)} variant="outline" size="lg">Ask about whole cakes</Button>
+            </div>
+          </div>
+          <div className="relative mx-auto aspect-square w-full max-w-[24rem]">
+            <Image src="/images/cakes/wheel-v2.webp" alt="A whole cake made of different slices, with the Vegelab logo in the middle" fill sizes="24rem" className="object-contain" />
           </div>
         </div>
       </section>
 
-      <section className="wrap pb-16 md:pb-24" aria-labelledby="gallery">
-        <h2 id="gallery" className="display mb-10 text-center text-[3.2rem] text-leaf sm:text-7xl">What’s on the table</h2>
-        <Gallery photos={GALLERY} />
-      </section>
+      <Reviews site={site} />
 
-      <section className="wrap pb-16 md:pb-24" aria-label="What would you like to do">
+      <section className="wrap py-16 md:py-24" aria-label="What would you like to do">
         <ActionTiles site={site} />
-      </section>
-
-      <section className="on-dark bg-forest text-paper">
-        <div className="wrap flex flex-wrap items-center justify-between gap-6 py-10">
-          <p className="display text-6xl text-gold">{site.rating.value}<span className="text-2xl text-paper/70"> / 5</span></p>
-          <p className="max-w-md text-paper/85">Rated {site.rating.value} on {site.rating.source} by {site.rating.count.toLocaleString("en-MY")} reviewers. Read what they said on Google Maps.</p>
-          <Button href={site.links.googleMaps} variant="outline-light">Read reviews on Google</Button>
-        </div>
       </section>
 
       <section className="on-dark bg-char text-paper">

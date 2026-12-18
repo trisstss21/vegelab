@@ -27,6 +27,10 @@
   --font-sans: "Hanken Grotesk Variable", system-ui, sans-serif;
 }
 
+/* Height of the sticky top bar: the menu page filter bar sits right under it */
+:root { --header: 5.75rem; }
+@media (min-width: 64rem) { :root { --header: 7rem; } }
+
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body { background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
@@ -38,6 +42,7 @@ body { background: var(--color-paper); color: var(--color-ink); font-family: var
 .display { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; letter-spacing: 0.01em; line-height: 0.95; }
 .label { font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; }
 .price { font-variant-numeric: tabular-nums; }
+.gallery-row { --edge: max(1.25rem, calc((100vw - 76rem) / 2)); padding-inline: var(--edge); scroll-padding-inline: var(--edge); }
 .scroll-row { scrollbar-width: thin; scrollbar-color: var(--color-bright) transparent; }
 
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }

@@ -1,6 +1,6 @@
 "use client";
 import Image from "next/image";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { MenuCategory, MenuItem } from "@/lib/types";
 import { DietTag } from "./DietTag";
 
@@ -63,14 +63,26 @@ export function MenuBrowser({ categories, currency }: { categories: MenuCategory
   const [cat, setCat] = useState("all");
   const [vegan, setVegan] = useState(false);
   const [chef, setChef] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+  /** Puts the filter bar right under the header with the first dishes below it. */
+  const toTop = () => {
+    if (!box.current) return;
+    const header = document.querySelector("header")?.offsetHeight ?? 0;
+    window.scrollTo({ top: box.current.getBoundingClientRect().top + window.scrollY - header, behavior: "instant" });
+  };
 
   useEffect(() => {
     const h = window.location.hash.replace("#", "");
-    if (h && categories.some((c) => c.id === h)) setCat(h);
+    if (!h || !categories.some((c) => c.id === h)) return;
+    setCat(h);
+    // The browser jumps to where the section was in the full list, so line the page up again once it is filtered.
+    const timers = [50, 300].map((ms) => setTimeout(toTop, ms));
+    return () => timers.forEach(clearTimeout);
   }, [categories]);
 
   const pick = (id: string) => {
     setCat(id);
+    if (box.current && box.current.getBoundingClientRect().top < 0) toTop();
     history.replaceState(null, "", id === "all" ? window.location.pathname : `#${id}`);
   };
 
@@ -88,8 +100,8 @@ export function MenuBrowser({ categories, currency }: { categories: MenuCategory
     `min-h-11 whitespace-nowrap rounded-full border-2 px-5 text-sm font-bold transition-colors ${on ? "border-leaf bg-leaf text-white" : "border-leaf/30 bg-white text-leaf-dark hover:border-leaf"}`;
 
   return (
-    <div>
-      <div className="sticky top-[4.5rem] z-30 -mx-5 border-b border-line bg-paper/95 px-5 py-3 backdrop-blur sm:mx-0 sm:px-0">
+    <div ref={box}>
+      <div className="sticky top-[var(--header)] z-30 -mx-5 border-b border-line bg-paper/95 px-5 py-3 backdrop-blur sm:mx-0 sm:px-0">
         <div role="group" aria-label="Menu categories" className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 sm:mx-0 sm:flex-wrap sm:px-0">
           <button type="button" aria-pressed={cat === "all"} className={chip(cat === "all")} onClick={() => pick("all")}>All</button>
           {categories.map((c) => (
@@ -120,7 +132,7 @@ export function MenuBrowser({ categories, currency }: { categories: MenuCategory
         const withPhoto = c.items.filter((i) => i.card || i.img || i.photo);
         const without = c.items.filter((i) => !i.card && !i.img && !i.photo);
         return (
-          <section key={c.id} id={c.id} aria-labelledby={`h-${c.id}`} className="scroll-mt-48 pt-14">
+          <section key={c.id} id={c.id} aria-labelledby={`h-${c.id}`} className="scroll-mt-56 pt-14">
             <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-2 border-b-2 border-leaf pb-3">
               <h2 id={`h-${c.id}`} className="display text-5xl text-leaf sm:text-6xl">{c.name}</h2>
               {c.note && <p className="max-w-md text-sm text-muted">{c.note}</p>}

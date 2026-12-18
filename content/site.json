@@ -75,7 +75,7 @@
   },
   "rating": {
     "value": "4.6",
-    "count": 518,
+    "count": 532,
     "source": "Google",
     "note": "Update when you like"
   },
@@ -85,5 +85,31 @@
     "serviceCharge": "8% service charge applies.",
     "wifi": "Free Wi-Fi"
   },
-  "cakePreorder": "Whole cakes and party packs: please order 3 to 7 days ahead."
+  "cakePreorder": "Whole cakes and party packs: please order 3 to 7 days ahead.",
+  "reviews": [
+    {
+      "quote": "Delicious food and tasty, never thought vegetarian food can be this nice.",
+      "source": "Google"
+    },
+    {
+      "quote": "The ingredients are fresh & they do it with heart. Service is excellent.",
+      "source": "Oddle"
+    },
+    {
+      "quote": "The food was absolutely delicious, especially the pasta and the rice dish.",
+      "source": "Google"
+    },
+    {
+      "quote": "Real great job in making mock meat so similar to the real one!",
+      "source": "Oddle"
+    },
+    {
+      "quote": "The pizza and Vietnamese Spring Rolls were yummy.",
+      "source": "Google"
+    },
+    {
+      "quote": "Healthy and delicious vegetarian food that comes with affordable price.",
+      "source": "Oddle"
+    }
+  ]
 }

@@ -38,6 +38,7 @@ export type Site = {
   social: { facebook: string; instagram: string };
   links: { reserve: string; order: string; cakes?: string; vegHub: string; directions: string; googleMaps: string; googleListing?: string };
   rating: { value: string; count: number; source: string };
+  reviews?: { quote: string; source: string }[];
   facts: { noOnionGarlic: boolean; halalCertified: boolean; serviceCharge: string; wifi?: string };
   cakePreorder: string;
 };

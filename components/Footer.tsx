@@ -26,6 +26,7 @@ export function Footer({ site }: { site: Site }) {
         <div>
           <p className="label text-bright">Explore</p>
           <ul className="mt-4 space-y-2 text-paper/90">
+            <li><Link className={link} href="/">Home</Link></li>
             <li><Link className={link} href="/menu">Our menu</Link></li>
             <li><Link className={link} href="/cakes">Cakes</Link></li>
             <li><Link className={link} href="/about">About</Link></li>
