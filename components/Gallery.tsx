@@ -8,7 +8,8 @@ const Arrow = ({ d }: { d: string }) => (
 );
 const LEFT = "M15 5l-7 7 7 7";
 const RIGHT = "M9 5l7 7-7 7";
-const round = "flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-paper/60 transition-colors hover:bg-paper hover:text-ink disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-paper";
+const plain = "flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-leaf text-leaf-dark transition-colors hover:bg-leaf hover:text-white disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-leaf-dark";
+const round = "flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-paper/60 transition-colors hover:bg-paper hover:text-ink";
 
 /** Swipeable photo gallery. Tap a photo to see it full screen. */
 export function Gallery({ photos, title }: { photos: Photo[]; title: string }) {
@@ -51,10 +52,10 @@ export function Gallery({ photos, title }: { photos: Photo[]; title: string }) {
   return (
     <>
       <div className="wrap mb-8 flex items-end justify-between gap-4">
-        <h2 id="gallery" className="display text-[3.2rem] text-bright sm:text-7xl">{title}</h2>
+        <h2 id="gallery" className="display text-5xl text-leaf sm:text-6xl">{title}</h2>
         <div className="hidden gap-3 sm:flex">
-          <button type="button" onClick={() => slide(-1)} disabled={edge.start} className={round}><span className="sr-only">Earlier photos</span><Arrow d={LEFT} /></button>
-          <button type="button" onClick={() => slide(1)} disabled={edge.end} className={round}><span className="sr-only">More photos</span><Arrow d={RIGHT} /></button>
+          <button type="button" onClick={() => slide(-1)} disabled={edge.start} className={plain}><span className="sr-only">Earlier photos</span><Arrow d={LEFT} /></button>
+          <button type="button" onClick={() => slide(1)} disabled={edge.end} className={plain}><span className="sr-only">More photos</span><Arrow d={RIGHT} /></button>
         </div>
       </div>
       <ul ref={row} onScroll={measure} className="scroll-row gallery-row flex snap-x snap-mandatory gap-4 overflow-x-auto pb-5">

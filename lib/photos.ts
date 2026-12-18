@@ -17,4 +17,4 @@ export const PHOTOS = {
   tofish: p("tofish-chips-1800", "Tofish & Chip: breaded fish-style fillet with chips, tartare-style dip and a lemon wedge", "Tofish & Chip", 1800, 1192),
   steak: p("zero-chicken-steak-1800", "Zero Chicken Steak with brown sauce, mashed potato, mushrooms and vegetables", "Zero Chicken Steak", 1800, 1192),
 };
-export const GALLERY = [PHOTOS.star, PHOTOS.burger, PHOTOS.padang, PHOTOS.lab, PHOTOS.chezzy, PHOTOS.curry, PHOTOS.steak, PHOTOS.rolls, PHOTOS.satay, PHOTOS.tofish, PHOTOS.thai];
+export const GALLERY = [PHOTOS.star, PHOTOS.padang, PHOTOS.curry, PHOTOS.steak, PHOTOS.rolls, PHOTOS.chezzy];
