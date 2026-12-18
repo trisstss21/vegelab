@@ -40,7 +40,7 @@ export default async function Home() {
   const get = (c: string) => findItem(menu, c)!;
   const cakes = ["F1", "F2", "F5", "F7"].map((c) => findItem(menu, c)).filter(Boolean) as MenuItem[];
   const picks: [string, string][] = [["Z3", "pizza"], ["E3", "burgers"], ["P3", "pasta"], ["R8", "rice"], ["M1", "steak"], ["R2", "rice"], ["A4", "appetizers"], ["M3", "steak"]];
-  const catIcons = menu.categories.filter((c) => c.kind === "food").map((c) => ({ c, it: c.items.find((i) => i.photo) })).filter((x) => x.it).slice(0, 10);
+  const catIcons = menu.categories.filter((c) => c.kind === "food").map((c) => ({ c, it: c.items.find((i) => i.photo) })).filter((x) => x.it);
   const why = [
     { t: "No onion, no garlic", d: "In every single dish, always.", i: "M12 3a9 9 0 100 18 9 9 0 000-18zM5.6 5.6l12.8 12.8" },
     { t: "Vegan options", d: "Many dishes can be made vegan.", i: "M5 19c0-9 5-14 14-14 0 9-5 14-14 14zM5 19c3-5 6-8 10-10" },
@@ -90,10 +90,10 @@ export default async function Home() {
 
       <section className="wrap pb-16 md:pb-24" aria-labelledby="cats">
         <h2 id="cats" className="display text-center text-[3.2rem] text-leaf sm:text-7xl">Our menu</h2>
-        <ul className="mt-10 flex flex-wrap justify-center gap-x-6 gap-y-8">
+        <ul className="mt-10 flex flex-wrap justify-center gap-x-3 gap-y-8 sm:gap-x-6">
           {catIcons.map(({ c, it }) => (
-            <li key={c.id} className="w-[6.5rem] sm:w-[8rem]">
-              <Link href={`/menu#${c.id}`} className="group flex flex-col items-center gap-3 text-center">
+            <li key={c.id} className="w-[6rem] sm:w-[8rem]">
+              <Link href={c.id === "desserts" ? "/cakes" : `/menu#${c.id}`} className="group flex flex-col items-center gap-3 text-center">
                 <span className="relative block h-24 w-24 overflow-hidden rounded-full bg-white shadow-[0_0_0_1px_var(--color-line)] transition-transform group-hover:scale-105 sm:h-28 sm:w-28">
                   <Image src={it!.photo!} alt="" fill sizes="7rem" className="object-contain p-2.5" />
                 </span>

@@ -143,6 +143,10 @@ for c in cats:
         elif not i["photo"].startswith("/"):
             d="cakes" if i["code"].startswith("F") else "dishes"
             i["photo"]=f"/images/{d}/{i['photo']}.webp"
+# Burger cut-out with the current logo on the flag (home page category icon)
+for c in cats:
+    for i in c["items"]:
+        if i["code"]=="E2": i["photo"]="/images/dishes/E2-v2.webp"
 # Square branded photos for the menu and cake cards (with the Vegelab logo)
 for c in cats:
     for i in c["items"]:
