@@ -16,7 +16,7 @@ export default async function MenuPage() {
     <div className="wrap pb-24 pt-14 md:pt-20">
       <h1 className="display text-center text-[4.5rem] text-leaf sm:text-[7rem]">Our menu</h1>
       <div className="mx-auto mt-4 grid max-w-3xl gap-2 text-center text-muted">
-        <p>All dishes are vegetarian and made without onion or garlic. Vegan dishes use no dairy, eggs or honey. Dairy and egg are marked on each dish. We are not halal certified.</p>
+        <p>All dishes are vegetarian and made without onion or garlic. Vegan dishes use no dairy, eggs or honey. Dairy and egg are marked on each dish.</p>
         <p>{site.facts.serviceCharge} Ask the team about allergens.</p>
       </div>
       <MenuBrowser categories={menu.categories} currency={menu.currency} />
