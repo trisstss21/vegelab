@@ -44,8 +44,10 @@ export default async function Home() {
   const why = [
     { t: "No onion, no garlic", d: "In every single dish, always.", i: "M12 3a9 9 0 100 18 9 9 0 000-18zM5.6 5.6l12.8 12.8" },
     { t: "Vegan options", d: "Many dishes can be made vegan.", i: "M5 19c0-9 5-14 14-14 0 9-5 14-14 14zM5 19c3-5 6-8 10-10" },
+    { t: "Western and local", d: `${dishCount} dishes and cakes, from pizza and pasta to nasi padang.`, i: "M7 3v7a2 2 0 004 0V3M9 12v9M17 3c-2 1-3 4-3 7h3v11" },
+    { t: "Fresh ingredients", d: "Every dish is freshly prepared in our kitchen.", i: "M12 21c-4-3-7-7-5-11 2-1 4 0 5 2 1-2 3-3 5-2 2 4-1 8-5 11zM12 12c0-4 1-7 4-9" },
+    { t: "Sauces from scratch", d: "We make our own, without additives.", i: "M5 11h14l-1.5 8a2 2 0 01-2 2h-7a2 2 0 01-2-2zM3 11h18M9 7c0-2 2-2 2-4M14 7c0-2 2-2 2-4" },
     { t: "Baked in-house", d: "Cakes made fresh at the café.", i: "M4 20h16M5 20v-6h14v6M5 14c0-2 2-3 3.5-3s2-1 3.5-1 2 1 3.5 1S19 12 19 14M12 10V6" },
-    { t: `${dishCount} dishes and cakes`, d: "Western and Asian, plenty to pick from.", i: "M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01" },
   ];
 
   return (
@@ -75,7 +77,7 @@ export default async function Home() {
 
       <section className="wrap py-16 md:py-24" aria-labelledby="why">
         <h2 id="why" className="display mx-auto max-w-4xl text-center text-[3.2rem] text-leaf sm:text-7xl lg:text-[5.5rem]">Vegelab = vegetarian you’ll actually crave</h2>
-        <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {why.map((w) => (
             <li key={w.t} className="on-dark flex flex-col gap-4 rounded-[22px] bg-forest p-6 text-paper">
               <Icon d={w.i} />
