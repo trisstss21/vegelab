@@ -6,11 +6,30 @@ import { DietTag } from "./DietTag";
 
 const money = (n: number) => n.toFixed(2);
 
+const CHIP: Record<string, string> = {
+  Regular: "bg-panel text-ink",
+  Large: "bg-[#e3d7f4] text-[#5b2a91]",
+  Hot: "bg-[#f8d7c4] text-[#8a3412]",
+  Cold: "bg-[#cfe3f7] text-[#1b4f8a]",
+  Vegan: "bg-leaf text-white",
+};
+const codes = (i: MenuItem) => (i.veganCode ? `${i.code} · Vegan ${i.veganCode}` : i.code);
+
 function PriceStack({ item }: { item: MenuItem }) {
   return (
     <div className="price shrink-0 text-right leading-tight">
-      <p className="display text-[1.7rem] leading-none text-leaf">RM {money(item.price)}</p>
-      {item.price2 !== undefined && <p className="mt-0.5 text-xs text-muted">{item.price2Label} {money(item.price2)}</p>}
+      {item.price2 === undefined ? (
+        <p className="display text-[1.7rem] leading-none text-leaf">RM {money(item.price)}</p>
+      ) : (
+        <dl className="grid grid-cols-[auto_auto] items-center justify-end gap-x-2.5 gap-y-1">
+          {[[item.priceLabel ?? "Regular", item.price], [item.price2Label ?? "", item.price2]].map(([label, price]) => (
+            <div key={label} className="contents">
+              <dt className={`rounded-full px-2.5 py-0.5 text-center text-xs font-bold ${CHIP[label as string] ?? CHIP.Regular}`}>{label}</dt>
+              <dd className="display text-[1.5rem] leading-none text-leaf">RM {money(price as number)}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
     </div>
   );
 }
@@ -20,7 +39,7 @@ function Card({ item }: { item: MenuItem }) {
   const src = item.card ?? item.img ?? item.photo!;
   return (
     <li className="flex flex-col overflow-hidden rounded-[22px] bg-white shadow-[0_1px_0_var(--color-line),0_0_0_1px_var(--color-line)]">
-      <div className={`relative aspect-square ${real ? "bg-char" : "bg-panel"}`}>
+      <div className={`relative aspect-square bg-panel`}>
         <Image
           src={src}
           alt={real ? item.name : ""}
@@ -40,7 +59,7 @@ function Card({ item }: { item: MenuItem }) {
         {item.tags.length > 0 && (
           <p className="mt-3 flex flex-wrap gap-1.5">{item.tags.map((t) => <DietTag key={t} tag={t} />)}</p>
         )}
-        <p className="mt-auto pt-3 text-xs text-muted">{item.code}</p>
+        <p className="mt-auto pt-3 text-xs text-muted">{codes(item)}</p>
       </div>
     </li>
   );
@@ -50,7 +69,7 @@ function Row({ item }: { item: MenuItem }) {
   return (
     <li className="flex items-start justify-between gap-4 border-b border-line py-4">
       <div>
-        <h3 className="font-bold leading-snug text-forest"><span className="mr-2 text-xs font-medium text-muted">{item.code}</span>{item.name}</h3>
+        <h3 className="font-bold leading-snug text-forest"><span className="mr-2 text-xs font-medium text-muted">{codes(item)}</span>{item.name}</h3>
         {item.note && <p className="text-sm text-muted">{item.note}</p>}
         {item.tags.length > 0 && <p className="mt-1.5 flex flex-wrap gap-1.5">{item.tags.map((t) => <DietTag key={t} tag={t} />)}</p>}
       </div>

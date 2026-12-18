@@ -4,8 +4,10 @@ export type MenuItem = {
   name: string;
   price: number;
   tags: Tag[];
+  priceLabel?: string;
   price2?: number;
   price2Label?: string;
+  veganCode?: string;
   note?: string;
   photo?: string;
   card?: string;
