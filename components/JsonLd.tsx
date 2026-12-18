@@ -8,7 +8,7 @@ export function JsonLd({ site }: { site: Site }) {
     "@type": "Restaurant",
     name: site.name,
     url: SITE_URL,
-    logo: `${SITE_URL}/images/logo.png`,
+    logo: `${SITE_URL}/images/vegelab-logo.png`,
     image: `${SITE_URL}/images/photos/star-pizza-2000.webp`,
     description: site.description,
     servesCuisine: ["Vegetarian", "Western", "Asian"],

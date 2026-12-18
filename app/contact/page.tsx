@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ActionTiles, cakeEnquiryLink } from "@/components/ActionLinks";
 import { Button } from "@/components/Button";
 import { OpenStatus } from "@/components/OpenStatus";
-import { getSite } from "@/lib/content";
+import { clock, getSite } from "@/lib/content";
 
 export const revalidate = 300;
 export const metadata: Metadata = {
@@ -42,7 +42,7 @@ export default async function Contact() {
                 {site.hours.map((h) => (
                   <tr key={h.day} className="border-b border-line">
                     <th scope="row" className="py-2.5 text-left font-medium">{h.day}</th>
-                    <td className="price py-2.5 text-right">{h.closed ? "Closed" : `${h.open} – ${h.close}`}</td>
+                    <td className="price py-2.5 text-right">{h.closed ? "Closed" : `${clock(h.open!)} – ${clock(h.close!)}`}</td>
                   </tr>
                 ))}
               </tbody>

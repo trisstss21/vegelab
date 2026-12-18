@@ -8,6 +8,7 @@ export type MenuItem = {
   price2Label?: string;
   note?: string;
   photo?: string;
+  card?: string;
   img?: string;
   focus?: string;
   badge?: string;
@@ -35,7 +36,7 @@ export type Site = {
   whatsapp: string;
   email: string;
   social: { facebook: string; instagram: string };
-  links: { reserve: string; order: string; vegHub: string; directions: string; googleMaps: string; googleListing?: string };
+  links: { reserve: string; order: string; cakes?: string; vegHub: string; directions: string; googleMaps: string; googleListing?: string };
   rating: { value: string; count: number; source: string };
   facts: { noOnionGarlic: boolean; halalCertified: boolean; serviceCharge: string; wifi?: string };
   cakePreorder: string;

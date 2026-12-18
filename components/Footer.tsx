@@ -8,7 +8,7 @@ export function Footer({ site }: { site: Site }) {
     <footer className="on-dark bg-forest text-paper">
       <div className="wrap grid gap-12 py-16 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
-          <Image src="/images/logo.png" alt="Vegelab" width={80} height={80} className="h-20 w-20" />
+          <Image src="/images/vegelab-logo.png" alt="Vegelab" width={128} height={128} className="h-32 w-32" />
           <p className="display mt-5 max-w-sm text-4xl text-gold">{site.tagline}</p>
           <p className="mt-4 max-w-sm text-sm text-paper/65">Vegetarian café. No onion, no garlic in any dish. Not halal certified.</p>
         </div>

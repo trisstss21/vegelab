@@ -26,16 +26,8 @@
       "D",
       "C"
      ],
-     "photo": "/images/dishes/A2.webp"
-    },
-    {
-     "code": "A3",
-     "name": "Grill Vege & Nuts",
-     "price": 15.8,
-     "tags": [
-      "V"
-     ],
-     "photo": "/images/dishes/A3.webp"
+     "photo": "/images/dishes/A2.webp",
+     "card": "/images/menu/A2.webp"
     },
     {
      "code": "A4",
@@ -49,7 +41,8 @@
      "check": "Printed with both a vegan and an egg icon in the PDF",
      "img": "/images/photos/rice-paper-rolls-1800.webp",
      "focus": "55% 50%",
-     "photo": "/images/dishes/A4.webp"
+     "photo": "/images/dishes/A4.webp",
+     "card": "/images/menu/A4.webp"
     },
     {
      "code": "A5",
@@ -59,7 +52,8 @@
       "D",
       "VO"
      ],
-     "photo": "/images/dishes/A5.webp"
+     "photo": "/images/dishes/A5.webp",
+     "card": "/images/menu/A5.webp"
     },
     {
      "code": "A6",
@@ -70,7 +64,8 @@
       "C"
      ],
      "check": "Numbered A7 in the PDF (duplicate)",
-     "photo": "/images/dishes/A6.webp"
+     "photo": "/images/dishes/A6.webp",
+     "card": "/images/menu/A6.webp"
     },
     {
      "code": "A7",
@@ -80,7 +75,8 @@
       "E",
       "D"
      ],
-     "photo": "/images/dishes/A7.webp"
+     "photo": "/images/dishes/A7.webp",
+     "card": "/images/menu/A7.webp"
     },
     {
      "code": "A8",
@@ -90,7 +86,8 @@
       "V",
       "C"
      ],
-     "photo": "/images/dishes/A8.webp"
+     "photo": "/images/dishes/A8.webp",
+     "card": "/images/menu/A8.webp"
     },
     {
      "code": "A9",
@@ -101,7 +98,19 @@
       "VO"
      ],
      "note": "Vegan with tofu",
-     "photo": "/images/dishes/A9.webp"
+     "photo": "/images/dishes/A9.webp",
+     "card": "/images/menu/A9.webp"
+    },
+    {
+     "code": "A10",
+     "name": "Protein Boost Salad",
+     "price": 23.2,
+     "tags": [
+      "V"
+     ],
+     "note": "Chickpeas, green peas, broccoli and grilled tofu",
+     "check": "Price from the Oddle on-demand shop, 18 Dec 2026",
+     "card": "/images/menu/A10.webp"
     }
    ]
   },
@@ -120,7 +129,8 @@
       "E",
       "C"
      ],
-     "photo": "/images/dishes/B1.webp"
+     "photo": "/images/dishes/B1.webp",
+     "card": "/images/menu/B1.webp"
     },
     {
      "code": "B2",
@@ -132,7 +142,8 @@
      ],
      "img": "/images/photos/american-breakfast-2000.webp",
      "focus": "50% 50%",
-     "photo": "/images/dishes/B2.webp"
+     "photo": "/images/dishes/B2.webp",
+     "card": "/images/menu/B2.webp"
     },
     {
      "code": "B3",
@@ -167,7 +178,8 @@
       "E"
      ],
      "note": "Butter and kaya",
-     "photo": "/images/dishes/B6.webp"
+     "photo": "/images/dishes/B6.webp",
+     "card": "/images/menu/B6.webp"
     },
     {
      "code": "B7",
@@ -178,52 +190,15 @@
       "E",
       "C"
      ]
-    },
-    {
-     "code": "B8",
-     "name": "Bagel Toast",
-     "price": 7.5,
-     "tags": []
     }
    ],
-   "note": "Breakfast items B1 to B5 are served 10am to 5:30pm only."
+   "note": "Breakfast dishes B1 to B5 are served from opening until 5:30pm."
   },
   {
    "id": "sandwiches",
    "name": "Sandwiches",
    "kind": "food",
    "items": [
-    {
-     "code": "S1",
-     "name": "Vegan Omnimeat Baguette",
-     "price": 23.9,
-     "tags": [
-      "V",
-      "C"
-     ],
-     "photo": "/images/dishes/S1.webp"
-    },
-    {
-     "code": "S2",
-     "name": "Mighty Pillow Ciabatta",
-     "price": 23.9,
-     "tags": [
-      "D",
-      "VO"
-     ],
-     "photo": "/images/dishes/S2.webp"
-    },
-    {
-     "code": "S3",
-     "name": "Bagel Over Egg",
-     "price": 22.9,
-     "tags": [
-      "VO",
-      "D",
-      "E"
-     ],
-     "photo": "/images/dishes/S3.webp"
-    },
     {
      "code": "S4",
      "name": "Plant-based Tuna Wholemeal",
@@ -232,7 +207,8 @@
       "D",
       "C"
      ],
-     "photo": "/images/dishes/S4.webp"
+     "photo": "/images/dishes/S4.webp",
+     "card": "/images/menu/S4.webp"
     }
    ]
   },
@@ -243,17 +219,8 @@
    "items": [
     {
      "code": "C1",
-     "name": "Banana / Pumpkin Pancake",
+     "name": "Banana Pancake",
      "price": 9.5,
-     "tags": [
-      "E",
-      "D"
-     ]
-    },
-    {
-     "code": "C2",
-     "name": "Papa's Pancake",
-     "price": 8.9,
      "tags": [
       "E",
       "D"
@@ -267,9 +234,11 @@
       "E",
       "D"
      ],
-     "photo": "/images/dishes/C3.webp"
+     "photo": "/images/dishes/C3.webp",
+     "card": "/images/menu/C3.webp"
     }
-   ]
+   ],
+   "note": "Served from opening until 5:30pm."
   },
   {
    "id": "steak",
@@ -282,11 +251,13 @@
      "price": 28.8,
      "tags": [
       "D",
+      "E",
       "C"
      ],
      "img": "/images/photos/zero-chicken-steak-1800.webp",
      "focus": "50% 50%",
-     "photo": "/images/dishes/M1.webp"
+     "photo": "/images/dishes/M1.webp",
+     "card": "/images/menu/M1.webp"
     },
     {
      "code": "M2",
@@ -295,7 +266,8 @@
      "tags": [
       "D"
      ],
-     "photo": "/images/dishes/M2.webp"
+     "photo": "/images/dishes/M2.webp",
+     "card": "/images/menu/M2.webp"
     },
     {
      "code": "M3",
@@ -306,7 +278,8 @@
      ],
      "img": "/images/photos/tofish-chips-1800.webp",
      "focus": "50% 50%",
-     "photo": "/images/dishes/M3.webp"
+     "photo": "/images/dishes/M3.webp",
+     "card": "/images/menu/M3.webp"
     }
    ]
   },
@@ -316,17 +289,6 @@
    "kind": "food",
    "items": [
     {
-     "code": "P1",
-     "name": "Meet & See Platter",
-     "price": 24.5,
-     "tags": [
-      "D",
-      "VO",
-      "C"
-     ],
-     "photo": "/images/dishes/P1.webp"
-    },
-    {
      "code": "P2",
      "name": "Creamy Tomato & Ham",
      "price": 19.5,
@@ -335,7 +297,8 @@
       "C"
      ],
      "note": "Kid's favourite",
-     "photo": "/images/dishes/P2.webp"
+     "photo": "/images/dishes/P2.webp",
+     "card": "/images/menu/P2.webp"
     },
     {
      "code": "P3",
@@ -348,7 +311,8 @@
      ],
      "img": "/images/photos/curry-pumpkin-pasta-2000.webp",
      "focus": "50% 50%",
-     "photo": "/images/dishes/P3.webp"
+     "photo": "/images/dishes/P3.webp",
+     "card": "/images/menu/P3.webp"
     },
     {
      "code": "P4",
@@ -360,7 +324,8 @@
      ],
      "img": "/images/photos/pesto-mania-2000.webp",
      "focus": "50% 50%",
-     "photo": "/images/dishes/P4.webp"
+     "photo": "/images/dishes/P4.webp",
+     "card": "/images/menu/P4.webp"
     },
     {
      "code": "P5",
@@ -369,7 +334,8 @@
      "tags": [
       "D"
      ],
-     "photo": "/images/dishes/P5.webp"
+     "photo": "/images/dishes/P5.webp",
+     "card": "/images/menu/P5.webp"
     },
     {
      "code": "P6",
@@ -384,7 +350,8 @@
      "note": "Spicy or non-spicy",
      "img": "/images/photos/thai-pasta-2000.webp",
      "focus": "50% 50%",
-     "photo": "/images/dishes/P6.webp"
+     "photo": "/images/dishes/P6.webp",
+     "card": "/images/menu/P6.webp"
     },
     {
      "code": "P7",
@@ -396,17 +363,8 @@
       "C"
      ],
      "check": "Dairy added from the description; no icon in the PDF",
-     "photo": "/images/dishes/P7.webp"
-    },
-    {
-     "code": "P8",
-     "name": "Black Olive",
-     "price": 15.5,
-     "tags": [
-      "D"
-     ],
-     "check": "Dairy added from the description; no icon in the PDF",
-     "photo": "/images/dishes/P8.webp"
+     "photo": "/images/dishes/P7.webp",
+     "card": "/images/menu/P7.webp"
     }
    ]
   },
@@ -423,7 +381,8 @@
       "D"
      ],
      "check": "Dairy added from the description; no icon in the PDF",
-     "photo": "/images/dishes/R1.webp"
+     "photo": "/images/dishes/R1.webp",
+     "card": "/images/menu/R1.webp"
     },
     {
      "code": "R2",
@@ -431,36 +390,17 @@
      "price": 15.5,
      "tags": [
       "D",
+      "E",
       "C"
      ],
      "img": "/images/photos/chezzy-rice-1800.webp",
      "focus": "55% 50%",
-     "photo": "/images/dishes/R2.webp"
-    },
-    {
-     "code": "R3",
-     "name": "Rice Tempeh Penyet",
-     "price": 15.5,
-     "tags": [
-      "E",
-      "S",
-      "C"
-     ],
-     "photo": "/images/dishes/R3.webp"
-    },
-    {
-     "code": "R4",
-     "name": "Vegan Kabayaki Platter",
-     "price": 20.5,
-     "tags": [
-      "V",
-      "C"
-     ],
-     "photo": "/images/dishes/R4.webp"
+     "photo": "/images/dishes/R2.webp",
+     "card": "/images/menu/R2.webp"
     },
     {
      "code": "R5",
-     "name": "Fiery Platter",
+     "name": "Double Fiery Platter",
      "price": 17.0,
      "tags": [
       "E",
@@ -468,18 +408,8 @@
       "VO",
       "C"
      ],
-     "photo": "/images/dishes/R5.webp"
-    },
-    {
-     "code": "R6",
-     "name": "Nasi Mak",
-     "price": 16.8,
-     "tags": [
-      "E",
-      "S",
-      "C"
-     ],
-     "photo": "/images/dishes/R6.webp"
+     "photo": "/images/dishes/R5.webp",
+     "card": "/images/menu/R5.webp"
     },
     {
      "code": "R7",
@@ -489,7 +419,8 @@
       "V",
       "C"
      ],
-     "photo": "/images/dishes/R7.webp"
+     "photo": "/images/dishes/R7.webp",
+     "card": "/images/menu/R7.webp"
     },
     {
      "code": "R8",
@@ -501,30 +432,17 @@
      ],
      "img": "/images/photos/nasi-padang-1800.webp",
      "focus": "45% 50%",
-     "photo": "/images/dishes/R8.webp"
+     "photo": "/images/dishes/R8.webp",
+     "card": "/images/menu/R8.webp"
     }
    ],
-   "note": "Extras: white rice 1.50, kabayaki or quinoa rice 3.00, sambal 1.50."
+   "note": "Extras: white rice 1.50, quinoa rice 3.00."
   },
   {
    "id": "burgers",
    "name": "Burgers",
    "kind": "food",
    "items": [
-    {
-     "code": "E1",
-     "name": "Mushroom & Egg Burger",
-     "price": 15.5,
-     "tags": [
-      "D",
-      "E",
-      "C",
-      "VO"
-     ],
-     "price2": 18.0,
-     "price2Label": "Vegan option",
-     "photo": "/images/dishes/E1.webp"
-    },
     {
      "code": "E2",
      "name": "Vegan Crispy Tofu Burger",
@@ -533,7 +451,8 @@
       "V",
       "C"
      ],
-     "photo": "/images/dishes/E2.webp"
+     "photo": "/images/dishes/E2.webp",
+     "card": "/images/menu/E2.webp"
     },
     {
      "code": "E3",
@@ -547,8 +466,33 @@
      "price2": 21.0,
      "price2Label": "Vegan option",
      "photo": "/images/dishes/E3.webp",
-     "img": "/images/photos/blt-burger-1800.webp",
-     "focus": "35% 50%"
+     "img": "/images/photos/blt-burger-1800-v2.webp",
+     "focus": "35% 50%",
+     "card": "/images/menu/E3.webp"
+    },
+    {
+     "code": "E4",
+     "name": "Deep Fish Burger",
+     "price": 20.4,
+     "tags": [
+      "D",
+      "E"
+     ],
+     "note": "Plant-based breaded fish fillet, with fries",
+     "check": "Price from the Oddle on-demand shop, 18 Dec 2026",
+     "card": "/images/menu/E4.webp"
+    },
+    {
+     "code": "E5",
+     "name": "Double Zesgter Burger",
+     "price": 24.0,
+     "tags": [
+      "D",
+      "E"
+     ],
+     "note": "Two homemade plant-based patties, with fries",
+     "check": "Price from the Oddle on-demand shop, 18 Dec 2026",
+     "card": "/images/menu/E5.webp"
     }
    ]
   },
@@ -557,19 +501,6 @@
    "name": "Pizza",
    "kind": "food",
    "items": [
-    {
-     "code": "Z1",
-     "name": "Lab Pizza, Non-spicy",
-     "price": 26.5,
-     "tags": [
-      "D",
-      "VO"
-     ],
-     "price2": 32.5,
-     "price2Label": "Vegan option",
-     "note": "Tomato base",
-     "photo": "/images/dishes/Z1.webp"
-    },
     {
      "code": "Z2",
      "name": "Lab Pizza, Spicy",
@@ -585,7 +516,8 @@
      "note": "Homemade spice base",
      "img": "/images/photos/lab-pizzas-2000.webp",
      "focus": "50% 50%",
-     "photo": "/images/dishes/Z2.webp"
+     "photo": "/images/dishes/Z2.webp",
+     "card": "/images/menu/Z2.webp"
     },
     {
      "code": "Z3",
@@ -601,20 +533,19 @@
      "note": "Tomato base",
      "img": "/images/photos/star-pizza-2000.webp",
      "focus": "50% 50%",
-     "photo": "/images/dishes/Z3.webp"
+     "photo": "/images/dishes/Z3.webp",
+     "card": "/images/menu/Z3.webp"
     },
     {
      "code": "Z4",
-     "name": "Margherita",
-     "price": 22.0,
+     "name": "Vegan Margherita",
+     "price": 28.0,
      "tags": [
-      "D",
-      "VO"
+      "V"
      ],
-     "price2": 28.0,
-     "price2Label": "Vegan option",
      "note": "Tomato base",
-     "photo": "/images/dishes/Z4.webp"
+     "photo": "/images/dishes/Z4.webp",
+     "card": "/images/menu/Z4.webp"
     }
    ],
    "note": "10 inch thin crust."
@@ -625,46 +556,21 @@
    "kind": "food",
    "items": [
     {
-     "code": "D1",
-     "name": "Quiche",
-     "price": 7.5,
-     "tags": [
-      "D",
-      "E"
-     ],
-     "note": "Mushroom & spinach, or tomato & zucchini"
-    },
-    {
      "code": "D2",
      "name": "Hash Brown (3 pcs)",
      "price": 11.0,
-     "tags": []
+     "tags": [
+      "V"
+     ],
+     "card": "/images/menu/D2.webp"
     },
     {
      "code": "D3",
      "name": "Crispy Beancurd (2 pcs)",
      "price": 9.0,
-     "tags": []
-    },
-    {
-     "code": "D4",
-     "name": "Cranberry Scone",
-     "price": 5.5,
      "tags": [
-      "D",
-      "E"
-     ],
-     "photo": "/images/dishes/D4.webp"
-    },
-    {
-     "code": "D5",
-     "name": "Mashed Potato",
-     "price": 6.0,
-     "tags": [
-      "D"
-     ],
-     "note": "Cooked with milk",
-     "check": "Dairy added from the description; no icon in the PDF"
+      "V"
+     ]
     },
     {
      "code": "D6",
@@ -675,19 +581,22 @@
       "E",
       "C"
      ],
-     "photo": "/images/dishes/D6.webp"
+     "photo": "/images/dishes/D6.webp",
+     "card": "/images/menu/D6.webp"
     },
     {
      "code": "D7",
      "name": "Satay (6 pcs)",
      "price": 12.9,
      "tags": [
+      "V",
       "S",
       "C"
      ],
      "img": "/images/photos/satay-1800.webp",
      "focus": "35% 45%",
-     "photo": "/images/dishes/D7.webp"
+     "photo": "/images/dishes/D7.webp",
+     "card": "/images/menu/D7.webp"
     },
     {
      "code": "D8",
@@ -696,18 +605,8 @@
      "tags": [],
      "img": "/images/photos/fries-1800.webp",
      "focus": "50% 55%",
-     "photo": "/images/dishes/D8.webp"
-    },
-    {
-     "code": "D9",
-     "name": "Farmer's Pie",
-     "price": 11.9,
-     "tags": [
-      "E",
-      "D",
-      "C"
-     ],
-     "photo": "/images/dishes/D9.webp"
+     "photo": "/images/dishes/D8.webp",
+     "card": "/images/menu/D8.webp"
     }
    ]
   },
@@ -739,28 +638,8 @@
      ],
      "note": "Cheesecake slice",
      "photo": "/images/cakes/F2.webp",
-     "badge": "(Most Requested for Parties, Birthdays and Events)"
-    },
-    {
-     "code": "F3",
-     "name": "Burnt Basque Cheesecake",
-     "price": 11.0,
-     "tags": [
-      "D",
-      "E"
-     ],
-     "note": "Cheesecake slice",
-     "photo": "/images/cakes/F3.webp"
-    },
-    {
-     "code": "F4",
-     "name": "Earl Grey Cheesecake",
-     "price": 10.5,
-     "tags": [
-      "D",
-      "E"
-     ],
-     "note": "Cheesecake slice"
+     "badge": "(Most Requested for Parties, Birthdays and Events)",
+     "card": "/images/menu/F2.webp"
     },
     {
      "code": "F5",
@@ -781,17 +660,18 @@
      "tags": [
       "D"
      ],
-     "note": "Eggless"
+     "note": "Eggless",
+     "card": "/images/menu/F6.webp"
     },
     {
      "code": "F12",
-     "name": "Blackout Chocolate Cake",
+     "name": "Vegan Blackout Chocolate Cake",
      "price": 10.5,
      "tags": [
-      "D",
+      "V",
       "C"
      ],
-     "note": "Eggless. 67% dark chocolate"
+     "note": "Vegan. Coated with 55% chocolate ganache"
     },
     {
      "code": "F9",
@@ -800,16 +680,8 @@
      "tags": [
       "V"
      ],
-     "note": "Vegan"
-    },
-    {
-     "code": "F13",
-     "name": "Vegan Ice Cream",
-     "price": 9.9,
-     "tags": [
-      "V"
-     ],
-     "note": "Vegan"
+     "note": "Vegan",
+     "card": "/images/menu/F9.webp"
     },
     {
      "code": "F7",
@@ -820,16 +692,6 @@
       "E"
      ],
      "photo": "/images/cakes/F7.webp"
-    },
-    {
-     "code": "F8",
-     "name": "Red Velvet Cake",
-     "price": 8.8,
-     "tags": [
-      "D",
-      "E"
-     ],
-     "photo": "/images/cakes/F8.webp"
     },
     {
      "code": "F10",
@@ -843,25 +705,6 @@
      "note": "67% dark chocolate",
      "photo": "/images/cakes/F10.webp",
      "check": "Confirm the dark chocolate cake photo is F10"
-    },
-    {
-     "code": "F11",
-     "name": "Pandan Coconut Cake",
-     "price": 8.3,
-     "tags": [
-      "D",
-      "E"
-     ]
-    },
-    {
-     "code": "F14",
-     "name": "Assorted Muffin",
-     "price": 6.0,
-     "tags": [
-      "D",
-      "E"
-     ],
-     "note": "Seasonal, in store"
     }
    ],
    "note": "Cakes are baked in-house. Wholecakes and party packs need 3 to 7 days pre-order."
@@ -980,50 +823,6 @@
    "note": "Add-ons: fresh milk 50ml 1.50, single scoop ice cream 2.50, fresh cream 1.00."
   },
   {
-   "id": "smoothies",
-   "name": "Smoothies",
-   "kind": "drink",
-   "items": [
-    {
-     "code": "K1",
-     "name": "Avocado Coffee",
-     "price": 12.0,
-     "tags": []
-    },
-    {
-     "code": "K2",
-     "name": "Avocado Milk",
-     "price": 10.5,
-     "tags": []
-    },
-    {
-     "code": "K3",
-     "name": "Avocado Choc",
-     "price": 11.0,
-     "tags": []
-    },
-    {
-     "code": "K4",
-     "name": "Mango Milk",
-     "price": 11.0,
-     "tags": []
-    },
-    {
-     "code": "K5",
-     "name": "Banana Milk",
-     "price": 7.0,
-     "tags": []
-    },
-    {
-     "code": "K6",
-     "name": "Strawberry Pinky",
-     "price": 8.0,
-     "tags": [],
-     "note": "With fresh cream"
-    }
-   ]
-  },
-  {
    "id": "juices",
    "name": "Juices",
    "kind": "drink",
@@ -1108,79 +907,18 @@
    ]
   },
   {
-   "id": "nature",
-   "name": "Go Nature",
+   "id": "drinks",
+   "name": "Healthy Drinks",
    "kind": "drink",
    "items": [
     {
      "code": "N1",
-     "name": "Kombucha",
+     "name": "Wild Kombucha",
      "price": 11.9,
      "tags": [],
      "note": "Cold"
-    },
-    {
-     "code": "N2",
-     "name": "Lemongrass Ginger",
-     "price": 6.9,
-     "tags": [],
-     "price2": 7.9,
-     "price2Label": "Cold"
-    },
-    {
-     "code": "N3",
-     "name": "Honey Lemon",
-     "price": 6.9,
-     "tags": [],
-     "price2": 7.9,
-     "price2Label": "Cold"
-    },
-    {
-     "code": "N4",
-     "name": "Red Dates Ginger",
-     "price": 6.9,
-     "tags": [],
-     "price2": 7.9,
-     "price2Label": "Cold"
-    },
-    {
-     "code": "N5",
-     "name": "Lemon Tea",
-     "price": 5.5,
-     "tags": [],
-     "price2": 6.5,
-     "price2Label": "Cold"
-    },
-    {
-     "code": "N6",
-     "name": "Pandan Water",
-     "price": 3.0,
-     "tags": [],
-     "price2": 4.0,
-     "price2Label": "Cold"
-    },
-    {
-     "code": "N7",
-     "name": "Chia Seed Lemon",
-     "price": 7.5,
-     "tags": [],
-     "price2": 8.5,
-     "price2Label": "Cold"
-    },
-    {
-     "code": "N8",
-     "name": "Lemon Water",
-     "price": 3.5,
-     "tags": []
-    },
-    {
-     "code": "N9",
-     "name": "Plain Water",
-     "price": 1.0,
-     "tags": []
     }
-   ],
-   "note": "Hot price shown first."
+   ]
   }
  ]
 }

@@ -22,6 +22,12 @@ export const getMenu = () => load<Menu>("menu.json", menuLocal);
 
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, "");
 
+// "21:30" -> "9:30 PM"
+export const clock = (t: string) => {
+  const [h, m] = t.split(":");
+  return `${+h % 12 || 12}:${m} ${+h < 12 ? "AM" : "PM"}`;
+};
+
 export const money = (n: number) => n.toFixed(2);
 
 export function findItem(menu: Menu, code: string) {

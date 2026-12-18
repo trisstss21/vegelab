@@ -16,18 +16,18 @@ function PriceStack({ item }: { item: MenuItem }) {
 }
 
 function Card({ item }: { item: MenuItem }) {
-  const real = Boolean(item.img);
-  const src = item.img ?? item.photo!;
+  const real = Boolean(item.card ?? item.img);
+  const src = item.card ?? item.img ?? item.photo!;
   return (
     <li className="flex flex-col overflow-hidden rounded-[22px] bg-white shadow-[0_1px_0_var(--color-line),0_0_0_1px_var(--color-line)]">
-      <div className={`relative aspect-[4/3] ${real ? "bg-char" : "bg-panel"}`}>
+      <div className={`relative aspect-square ${real ? "bg-char" : "bg-panel"}`}>
         <Image
           src={src}
           alt={real ? item.name : ""}
           fill
           sizes="(min-width:1024px) 26rem, (min-width:768px) 45vw, 92vw"
           className={real ? "object-cover" : "object-contain p-7"}
-          style={real ? { objectPosition: item.focus } : undefined}
+          style={real && !item.card ? { objectPosition: item.focus } : undefined}
         />
       </div>
       <div className="flex flex-1 flex-col p-4">
@@ -117,8 +117,8 @@ export function MenuBrowser({ categories, currency }: { categories: MenuCategory
       {shown.length === 0 && <p className="py-20 text-center text-muted">Nothing matches those filters. Try removing one.</p>}
 
       {shown.map((c) => {
-        const withPhoto = c.items.filter((i) => i.img || i.photo);
-        const without = c.items.filter((i) => !i.img && !i.photo);
+        const withPhoto = c.items.filter((i) => i.card || i.img || i.photo);
+        const without = c.items.filter((i) => !i.card && !i.img && !i.photo);
         return (
           <section key={c.id} id={c.id} aria-labelledby={`h-${c.id}`} className="scroll-mt-48 pt-14">
             <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-2 border-b-2 border-leaf pb-3">

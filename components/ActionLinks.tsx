@@ -12,7 +12,7 @@ export function ActionTiles({ site }: { site: Site }) {
     { h: site.links.reserve, t: "Reserve a table", img: PHOTOS.breakfast.src, pos: "50% 50%" },
     { h: site.links.order, t: "Order online", img: PHOTOS.chezzy.src, pos: "55% 50%" },
     { h: "/menu", t: "Explore our menu", img: PHOTOS.thai.src, pos: "50% 50%" },
-    { h: cakeEnquiryLink(site), t: "Whole cakes", img: "/images/cakes/wheel.webp", pos: "50% 50%", contain: true },
+    { h: cakeEnquiryLink(site), t: "Whole cakes", img: "/images/cakes/wheel-v2.webp", pos: "50% 50%", contain: true },
     { h: site.whatsapp, t: "WhatsApp us", img: PHOTOS.burger.src, pos: "35% 50%" },
   ];
   return (

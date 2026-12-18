@@ -9,7 +9,7 @@ import type { MenuItem } from "@/lib/types";
 export const revalidate = 300;
 export const metadata: Metadata = {
   title: "Cakes and desserts",
-  description: "Cheesecakes, carrot cake, red velvet and dark chocolate, baked in-house at Vegelab in Cheras. Eggless and vegan cakes available. Whole cakes on pre-order.",
+  description: "Cheesecakes, carrot cake and dark chocolate, baked in-house at Vegelab in Cheras. Eggless and vegan cakes available. Whole cakes on pre-order.",
   alternates: { canonical: "/cakes" },
 };
 
@@ -17,7 +17,7 @@ function Feature({ c }: { c: MenuItem }) {
   return (
     <li className="grid overflow-hidden rounded-[22px] bg-white shadow-[0_0_0_1px_var(--color-line)] sm:grid-cols-[1fr_1.1fr]">
       <div className="relative aspect-square bg-panel sm:aspect-auto sm:min-h-[18rem]">
-        <Image src={c.photo!} alt={c.name} fill sizes="(min-width:1024px) 22rem, (min-width:640px) 30vw, 90vw" className="object-contain p-8" />
+        <Image src={c.card ?? c.photo!} alt={c.name} fill sizes="(min-width:1024px) 22rem, (min-width:640px) 30vw, 90vw" className={c.card ? "object-cover sm:object-[28%_50%]" : "object-contain p-8"} />
       </div>
       <div className="flex flex-col p-6">
         <p className="label text-muted">{c.note}</p>
@@ -33,8 +33,8 @@ function Feature({ c }: { c: MenuItem }) {
 function Tile({ c }: { c: MenuItem }) {
   return (
     <li className="flex flex-col overflow-hidden rounded-[22px] bg-white shadow-[0_0_0_1px_var(--color-line)]">
-      <div className="relative aspect-[5/4] bg-panel">
-        <Image src={c.photo!} alt={c.name} fill sizes="(min-width:1024px) 22rem, (min-width:640px) 45vw, 90vw" className="object-contain p-6" />
+      <div className="relative aspect-square bg-panel">
+        <Image src={c.card ?? c.photo!} alt={c.name} fill sizes="(min-width:1024px) 22rem, (min-width:640px) 45vw, 90vw" className={c.card ? "object-cover" : "object-contain p-6"} />
       </div>
       <div className="p-4">
         <div className="flex items-start justify-between gap-4">
@@ -52,8 +52,8 @@ export default async function Cakes() {
   const [menu, site] = await Promise.all([getMenu(), getSite()]);
   const items = menu.categories.find((c) => c.id === "desserts")?.items ?? [];
   const featured = items.filter((i) => i.badge);
-  const tiles = items.filter((i) => i.photo && !i.badge);
-  const plain = items.filter((i) => !i.photo && !i.badge);
+  const tiles = items.filter((i) => (i.card || i.photo) && !i.badge);
+  const plain = items.filter((i) => !i.card && !i.photo && !i.badge);
   const enquiry = cakeEnquiryLink(site);
   return (
     <>
@@ -68,7 +68,7 @@ export default async function Cakes() {
             </div>
           </div>
           <div className="relative mx-auto aspect-square w-full max-w-sm">
-            <Image src="/images/cakes/wheel.webp" alt="A whole cake sliced into portions, with the Vegelab logo" fill priority sizes="24rem" className="object-contain" />
+            <Image src="/images/cakes/wheel-v2.webp" alt="A whole cake sliced into portions, with the Vegelab logo" fill priority sizes="24rem" className="object-contain" />
           </div>
         </div>
       </section>
@@ -112,7 +112,7 @@ export default async function Cakes() {
           <div className="flex flex-wrap gap-3 md:justify-end">
             <Button href={enquiry}>WhatsApp</Button>
             <Button href={`tel:${site.phone.mobile}`} variant="outline-light">Call</Button>
-            <Button href={site.links.order} variant="outline-light">Pre-order on Oddle</Button>
+            <Button href={site.links.cakes ?? site.links.order} variant="outline-light">Pre-order on Oddle</Button>
           </div>
         </div>
       </section>

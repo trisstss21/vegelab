@@ -27,7 +27,7 @@ export function Header({ orderUrl, reserveUrl }: { orderUrl: string; reserveUrl:
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 focus:rounded focus:bg-ink focus:px-4 focus:py-2 focus:text-paper">Skip to content</a>
       <div className="wrap flex h-[4.5rem] items-center justify-between gap-4">
         <Link href="/" aria-label="Vegelab home" className="flex items-center gap-3">
-          <Image src="/images/logo.png" alt="" width={52} height={52} priority className="h-[3.25rem] w-[3.25rem]" />
+          <Image src="/images/vegelab-logo.png" alt="" width={60} height={60} priority className="h-[3.75rem] w-[3.75rem]" />
           <span className="display text-[2rem] leading-none text-forest">Vegelab</span>
         </Link>
         <nav aria-label="Main" className="hidden items-center gap-7 md:flex">

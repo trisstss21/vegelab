@@ -50,7 +50,7 @@
       "close": "21:30"
     }
   ],
-  "hoursNote": "Breakfast dishes are served 10am to 5:30pm.",
+  "hoursNote": "Breakfast dishes are served from opening until 5:30pm.",
   "phone": {
     "mobile": "+60133658336",
     "mobileDisplay": "013-365 8336",
@@ -66,7 +66,8 @@
   },
   "links": {
     "reserve": "https://reserve.oddle.me/en_MY/vegelab",
-    "order": "https://vegelab.oddle.me/en_MY",
+    "order": "https://vegelabondemand.oddle.me/en_MY?utm_source=oddle&utm_medium=website&utm_campaign=marche",
+    "cakes": "https://vegelabcakes.oddle.me/en_MY/?utm_source=oddle&utm_medium=website&utm_campaign=marche",
     "vegHub": "https://order.veg-hub.com/vendor/vegelab",
     "directions": "https://www.google.com/maps/dir/?api=1&destination=Vegelab%20Cheras&destination_place_id=ChIJKybbdmI1zDER0RzD6s1Fxnk",
     "googleMaps": "https://www.google.com/maps/search/?api=1&query=Vegelab%20Cheras&query_place_id=ChIJKybbdmI1zDER0RzD6s1Fxnk",

@@ -5,7 +5,7 @@ import { Button } from "@/components/Button";
 import { Gallery } from "@/components/Gallery";
 import { JsonLd } from "@/components/JsonLd";
 import { OpenStatus } from "@/components/OpenStatus";
-import { findItem, getMenu, getSite, money } from "@/lib/content";
+import { clock, findItem, getMenu, getSite, money } from "@/lib/content";
 import { GALLERY, PHOTOS } from "@/lib/photos";
 import type { MenuItem } from "@/lib/types";
 
@@ -38,7 +38,7 @@ export default async function Home() {
   const [site, menu] = await Promise.all([getSite(), getMenu()]);
   const dishCount = menu.categories.filter((c) => c.kind === "food").reduce((n, c) => n + c.items.length, 0);
   const get = (c: string) => findItem(menu, c)!;
-  const cakes = ["F1", "F2", "F3", "F5"].map((c) => findItem(menu, c)).filter(Boolean) as MenuItem[];
+  const cakes = ["F1", "F2", "F5", "F7"].map((c) => findItem(menu, c)).filter(Boolean) as MenuItem[];
   const picks: [string, string][] = [["Z3", "pizza"], ["E3", "burgers"], ["P3", "pasta"], ["R8", "rice"], ["M1", "steak"], ["R2", "rice"], ["A4", "appetizers"], ["M3", "steak"]];
   const catIcons = menu.categories.filter((c) => c.kind === "food").map((c) => ({ c, it: c.items.find((i) => i.photo) })).filter((x) => x.it).slice(0, 10);
   const why = [
@@ -54,7 +54,7 @@ export default async function Home() {
 
       <section className="on-dark relative isolate overflow-hidden bg-char text-paper">
         <div className="absolute inset-x-0 top-0 -z-10 h-[44%] lg:inset-y-0 lg:left-auto lg:right-0 lg:h-auto lg:w-[62%]">
-          <Image src="/images/photos/blt-burger-hero.webp" alt={PHOTOS.burger.alt} fill priority quality={90} sizes="(min-width:1024px) 62vw, 100vw" className="object-cover object-[50%_60%]" />
+          <Image src="/images/photos/blt-burger-hero-v2.webp" alt={PHOTOS.burger.alt} fill priority quality={90} sizes="(min-width:1024px) 62vw, 100vw" className="object-cover object-[50%_60%]" />
           <div className="absolute inset-0 bg-gradient-to-r from-char/40 via-transparent to-transparent lg:from-char lg:via-transparent" />
           <div className="absolute inset-0 bg-gradient-to-t from-char via-char/10 to-transparent lg:hidden" />
         </div>
@@ -119,13 +119,13 @@ export default async function Home() {
         <div className="wrap">
           <h2 id="cakes" className="display text-center text-[3.2rem] text-leaf sm:text-7xl lg:text-[5.5rem]">Cakes, baked here</h2>
           <p className="mx-auto mt-4 max-w-xl text-center text-lg text-muted">
-            Cheesecakes, carrot, red velvet and dark chocolate by the slice. Eggless and vegan cakes too. Whole cakes and party packs on pre-order.
+            Cheesecakes, carrot cake and dark chocolate by the slice. Eggless and vegan cakes too. Whole cakes and party packs on pre-order.
           </p>
           <ul className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {cakes.map((c) => (
               <li key={c.code} className="flex flex-col overflow-hidden rounded-[22px] bg-white shadow-[0_0_0_1px_var(--color-line)]">
                 <div className="relative aspect-square bg-panel">
-                  <Image src={c.photo!} alt={c.name} fill sizes="(min-width:1024px) 22vw, (min-width:640px) 45vw, 90vw" className="object-contain p-8" />
+                  <Image src={c.card ?? c.photo!} alt={c.name} fill sizes="(min-width:1024px) 22vw, (min-width:640px) 45vw, 90vw" className={c.card ? "object-cover" : "object-contain p-8"} />
                 </div>
                 <div className="flex flex-1 flex-col p-5">
                   <h3 className="display text-[1.7rem] leading-none text-forest">{c.name}</h3>
@@ -176,7 +176,7 @@ export default async function Home() {
               {site.hours.map((h) => (
                 <tr key={h.day} className="border-b border-paper/15">
                   <th scope="row" className="py-3 text-left font-medium">{h.day}</th>
-                  <td className="price py-3 text-right text-paper/85">{h.closed ? "Closed" : `${h.open} – ${h.close}`}</td>
+                  <td className="price py-3 text-right text-paper/85">{h.closed ? "Closed" : `${clock(h.open!)} – ${clock(h.close!)}`}</td>
                 </tr>
               ))}
             </tbody>
