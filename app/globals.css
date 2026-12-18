@@ -42,7 +42,9 @@ body { background: var(--color-paper); color: var(--color-ink); font-family: var
 .display { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; letter-spacing: 0.01em; line-height: 0.95; }
 .label { font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; }
 .price { font-variant-numeric: tabular-nums; }
-.gallery-row { --edge: max(1.25rem, calc((100vw - 76rem) / 2)); padding-inline: var(--edge); scroll-padding-inline: var(--edge); }
+/* Phones: photos run to the screen edge so it is clear you can swipe. Larger screens: the row lines up with the page width. */
+.gallery-row { padding-inline: 1.25rem; scroll-padding-inline: 1.25rem; }
+@media (min-width: 40rem) { .gallery-row { width: min(100% - 2.5rem, 76rem); margin-inline: auto; padding: 0; scroll-padding: 0; scrollbar-width: none; } .gallery-row::-webkit-scrollbar { display: none; } }
 .scroll-row { scrollbar-width: thin; scrollbar-color: var(--color-bright) transparent; }
 
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
