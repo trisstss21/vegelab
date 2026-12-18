@@ -10,7 +10,7 @@ export function Footer({ site }: { site: Site }) {
         <div>
           <Image src="/images/vegelab-logo.png" alt="Vegelab" width={128} height={128} className="h-32 w-32" />
           <p className="display mt-5 max-w-sm text-4xl text-gold">{site.tagline}</p>
-          <p className="mt-4 max-w-sm text-sm text-paper/65">Vegetarian café. No onion, no garlic in any dish. Not halal certified.</p>
+          <p className="mt-4 max-w-sm text-sm text-paper/65">Vegetarian café. No onion, no garlic in any dish.</p>
         </div>
         <div>
           <p className="label text-bright">Find us</p>

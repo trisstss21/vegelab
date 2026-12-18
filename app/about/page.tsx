@@ -6,7 +6,7 @@ import { getSite } from "@/lib/content";
 export const revalidate = 300;
 export const metadata: Metadata = {
   title: "About",
-  description: "Vegelab is a vegetarian café in Cheras, Kuala Lumpur, open since June 2019. No onion, no garlic, cakes baked in-house.",
+  description: "Vegelab is a vegetarian café in Cheras, Kuala Lumpur, open since 2019. No onion, no garlic, cakes baked in-house.",
   alternates: { canonical: "/about" },
 };
 
@@ -46,11 +46,16 @@ export default async function About() {
         </ul>
       </section>
 
-      <section className="border-t border-line py-20 text-center md:py-28" aria-labelledby="stay">
-        <div className="wrap">
+      <section className="border-t border-line py-20 md:py-28" aria-labelledby="stay">
+        <div className="wrap flex flex-col items-center justify-center gap-10 text-center md:flex-row md:gap-20 md:text-left">
+          <div className="relative aspect-[4/5] w-full max-w-[20rem] overflow-hidden rounded-[22px] bg-panel">
+            <Image src="/images/photos/cafe-shelf.webp" alt="White shelves inside Vegelab with plants, framed pictures and red paper lanterns" fill sizes="20rem" className="object-cover" />
+          </div>
+          <div>
           <h2 id="stay" className="display text-5xl text-leaf sm:text-6xl">Stay a while</h2>
-          <p className="mx-auto mt-4 max-w-md text-lg text-muted">A cosy café with free Wi-Fi and soft acoustic music.</p>
+          <p className="mt-4 max-w-sm text-lg text-muted">A cosy café with free Wi-Fi and soft acoustic music.</p>
           <Button href={site.links.reserve} size="lg" className="mt-8">Reserve a table</Button>
+          </div>
         </div>
       </section>
     </>
