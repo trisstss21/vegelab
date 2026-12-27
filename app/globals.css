@@ -82,8 +82,8 @@ dialog::backdrop { background: rgb(1 2 6 / 0.94); }
 
 /* Spinning plates */
 .menu-plate-turn { transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1); }
-.nav-plate { position: absolute; right: -24vw; top: 9%; width: min(68vw, 22rem); aspect-ratio: 1; animation: plate-in 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
-@keyframes plate-in { from { transform: translateX(60%) rotate(200deg); } to { transform: none; } }
+.nav-plate { position: relative; flex: none; width: min(43vw, 18rem); aspect-ratio: 1; animation: plate-in 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes plate-in { from { opacity: 0; transform: rotate(-160deg) scale(0.7); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .party { height: auto; } .party-pin { position: relative; top: 0; } .menu-plate-turn { transition: none; } .nav-plate { animation: none; } }
 /* Turning plates and cakes must not widen the page */
 #main { overflow-x: clip; }

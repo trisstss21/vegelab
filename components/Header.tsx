@@ -48,14 +48,21 @@ export function Header({ orderUrl, reserveUrl }: { orderUrl: string; reserveUrl:
         </button>
       </div>
       {open && (
-        <div id="mobile-nav" className="on-dark absolute inset-x-0 top-full z-40 h-[calc(100dvh-var(--header))] overflow-x-clip overflow-y-auto bg-forest lg:hidden">
-          <div aria-hidden="true" className="nav-plate"><Image src="/images/plates/M1.webp" alt="" fill sizes="20rem" loading="eager" className="object-contain" /></div>
-          <nav aria-label="Mobile" className="wrap relative flex flex-col py-6">
-            {NAV.map((n) => (
-              <Link key={n.href} href={n.href} className="display border-b border-paper/20 py-5 text-5xl text-paper">{n.label}</Link>
-            ))}
-            <a href={reserveUrl} target="_blank" rel="noopener noreferrer" className="mt-8 rounded-full border-2 border-paper/70 px-6 py-4 text-center font-bold text-paper">Reserve a table</a>
-            <a href={orderUrl} target="_blank" rel="noopener noreferrer" className="mt-3 rounded-full bg-leaf px-6 py-4 text-center font-bold text-white">Order online</a>
+        <div id="mobile-nav" className="absolute inset-x-0 top-full z-40 h-[calc(100dvh-var(--header))] overflow-y-auto border-t border-line bg-paper lg:hidden">
+          <nav aria-label="Mobile" className="wrap flex min-h-full flex-col justify-between gap-8 py-8">
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex flex-col">
+                {NAV.map((n) => (
+                  <Link key={n.href} href={n.href} onClick={() => setOpen(false)} aria-current={path === n.href ? "page" : undefined}
+                    className={`display flex min-h-[3.6rem] items-center text-[2.6rem] ${path === n.href ? "text-leaf" : "text-forest"}`}>{n.label}</Link>
+                ))}
+              </div>
+              <div aria-hidden="true" className="nav-plate"><Image src="/images/plates/M1.webp" alt="" fill sizes="12rem" loading="eager" className="object-contain" /></div>
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              <a href={reserveUrl} target="_blank" rel="noopener noreferrer" className="flex min-h-13 items-center justify-center rounded-full border-2 border-leaf px-3 text-center font-bold text-leaf-dark">Reserve</a>
+              <a href={orderUrl} target="_blank" rel="noopener noreferrer" className="flex min-h-13 items-center justify-center rounded-full border-2 border-leaf bg-leaf px-3 text-center font-bold text-white">Order online</a>
+            </div>
           </nav>
         </div>
       )}
