@@ -6,7 +6,7 @@ import { DietTag } from "./DietTag";
 import { Spin } from "./Spin";
 
 /** The round plate that spins for each category. Drinks have none. */
-const PLATE: Record<string, string> = { appetizers: "/images/plates/A4.webp", breakfast: "/images/plates/B1.webp", pancakes: "/images/plates/C3.webp", steak: "/images/plates/M1.webp", pasta: "/images/plates/P6.webp", rice: "/images/plates/R5.webp", burgers: "/images/plates/burger.webp", pizza: "/images/plates/pizza.webp", sides: "/images/plates/D8.webp", desserts: "/images/cakes/wheel-v2.webp" };
+const PLATE: Record<string, string> = { appetizers: "/images/plates/A4.webp", breakfast: "/images/plates/B1.webp", pancakes: "/images/plates/C3.webp", steak: "/images/plates/steak.webp", pasta: "/images/plates/P3.webp", rice: "/images/plates/R5.webp", burgers: "/images/plates/burger.webp", pizza: "/images/plates/pizza.webp", sides: "/images/plates/D8.webp", desserts: "/images/cakes/wheel-v2.webp" };
 
 const money = (n: number) => n.toFixed(2);
 
@@ -83,8 +83,8 @@ function Row({ item }: { item: MenuItem }) {
 }
 
 export function MenuBrowser({ categories, currency, children }: { categories: MenuCategory[]; currency: string; children?: ReactNode }) {
-  const [plate, setPlate] = useState({ id: "steak", turn: 0 });
-  const spinTo = (id: string) => { const next = PLATE[id] ? id : "steak"; setPlate((p) => (p.id === next ? p : { id: next, turn: p.turn + 360 })); };
+  const [plate, setPlate] = useState({ id: "pasta", turn: 0 });
+  const spinTo = (id: string) => { const next = PLATE[id] ? id : "pasta"; setPlate((p) => (p.id === next ? p : { id: next, turn: p.turn + 360 })); };
   const [cat, setCat] = useState("all");
   const [vegan, setVegan] = useState(false);
   const [chef, setChef] = useState(false);

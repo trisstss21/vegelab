@@ -20,7 +20,11 @@ async function load<T>(file: string, fallback: unknown): Promise<T> {
 export const getSite = () => load<Site>("site.json", siteLocal);
 export const getMenu = () => load<Menu>("menu.json", menuLocal);
 
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, "");
+export const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  // Set by Vercel: the site's main public address. It follows the custom domain once one is connected.
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "https://vegelabv9kk.vercel.app")
+).replace(/\/$/, "");
 
 // "21:30" -> "9:30 PM"
 export const clock = (t: string) => {

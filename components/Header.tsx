@@ -57,7 +57,7 @@ export function Header({ orderUrl, reserveUrl }: { orderUrl: string; reserveUrl:
                     className={`display flex min-h-[3.6rem] items-center text-[2.6rem] ${path === n.href ? "text-leaf" : "text-forest"}`}>{n.label}</Link>
                 ))}
               </div>
-              <div aria-hidden="true" className="nav-plate"><Image src="/images/plates/M1.webp" alt="" fill sizes="12rem" loading="eager" className="object-contain" /></div>
+              <div aria-hidden="true" className="nav-plate"><Image src="/images/plates/P3.webp" alt="" fill sizes="12rem" loading="eager" className="object-contain" /></div>
             </div>
             <div className="grid grid-cols-2 gap-3">
               <a href={reserveUrl} target="_blank" rel="noopener noreferrer" className="flex min-h-13 items-center justify-center rounded-full border-2 border-leaf px-3 text-center font-bold text-leaf-dark">Reserve</a>
