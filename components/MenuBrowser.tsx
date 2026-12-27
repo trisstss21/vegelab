@@ -1,8 +1,12 @@
 "use client";
 import Image from "next/image";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { MenuCategory, MenuItem } from "@/lib/types";
 import { DietTag } from "./DietTag";
+import { Spin } from "./Spin";
+
+/** The round plate that spins for each category. Drinks have none. */
+const PLATE: Record<string, string> = { appetizers: "/images/plates/A4.webp", breakfast: "/images/plates/B1.webp", pancakes: "/images/plates/C3.webp", steak: "/images/plates/M1.webp", pasta: "/images/plates/P6.webp", rice: "/images/plates/R5.webp", burgers: "/images/plates/burger.webp", pizza: "/images/plates/pizza.webp", sides: "/images/plates/D8.webp", desserts: "/images/cakes/wheel-v2.webp" };
 
 const money = (n: number) => n.toFixed(2);
 
@@ -78,7 +82,9 @@ function Row({ item }: { item: MenuItem }) {
   );
 }
 
-export function MenuBrowser({ categories, currency }: { categories: MenuCategory[]; currency: string }) {
+export function MenuBrowser({ categories, currency, children }: { categories: MenuCategory[]; currency: string; children?: ReactNode }) {
+  const [plate, setPlate] = useState({ id: "steak", turn: 0 });
+  const spinTo = (id: string) => { const next = PLATE[id] ? id : "steak"; setPlate((p) => (p.id === next ? p : { id: next, turn: p.turn + 360 })); };
   const [cat, setCat] = useState("all");
   const [vegan, setVegan] = useState(false);
   const [chef, setChef] = useState(false);
@@ -101,6 +107,7 @@ export function MenuBrowser({ categories, currency }: { categories: MenuCategory
 
   const pick = (id: string) => {
     setCat(id);
+    spinTo(id);
     if (box.current && box.current.getBoundingClientRect().top < 0) toTop();
     history.replaceState(null, "", id === "all" ? window.location.pathname : `#${id}`);
   };
@@ -119,12 +126,22 @@ export function MenuBrowser({ categories, currency }: { categories: MenuCategory
     `min-h-11 whitespace-nowrap rounded-full border-2 px-5 text-sm font-bold transition-colors ${on ? "border-leaf bg-leaf text-white" : "border-leaf/30 bg-white text-leaf-dark hover:border-leaf"}`;
 
   return (
+    <>
+    <div className="grid grid-cols-[1fr_auto] items-center gap-x-4 pb-8 md:gap-x-12 md:pb-10">
+      <div className="contents sm:block">{children}</div>
+      <button type="button" aria-label="Spin to another dish" onClick={() => { const ids = Object.keys(PLATE); spinTo(ids[(ids.indexOf(plate.id) + 1) % ids.length]); }}
+        className="menu-plate relative col-start-2 row-start-1 aspect-square w-[clamp(6.6rem,32vw,9rem)] rounded-full sm:w-[15rem] lg:w-[21rem]">
+        <span className="menu-plate-turn absolute inset-0 block" style={{ transform: `rotate(${plate.turn}deg)` }}>
+          {Object.entries(PLATE).map(([id, src]) => <Image key={id} src={src} alt="" fill loading="eager" sizes="21rem" className={`object-contain transition-opacity duration-300 ${plate.id === id ? "opacity-100" : "opacity-0"}`} />)}
+        </span>
+      </button>
+    </div>
     <div ref={box}>
       <div className="sticky top-[var(--header)] z-30 -mx-5 border-b border-line bg-paper/95 px-5 py-3 backdrop-blur sm:mx-0 sm:px-0">
         <div role="group" aria-label="Menu categories" className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 sm:mx-0 sm:flex-wrap sm:px-0">
           <button type="button" aria-pressed={cat === "all"} className={chip(cat === "all")} onClick={() => pick("all")}>All</button>
           {categories.map((c) => (
-            <button key={c.id} type="button" aria-pressed={cat === c.id} className={chip(cat === c.id)} onClick={() => pick(c.id)}>{c.name}</button>
+            <button key={c.id} type="button" aria-pressed={cat === c.id} className={chip(cat === c.id)} onMouseEnter={() => spinTo(c.id)} onClick={() => pick(c.id)}>{c.name}</button>
           ))}
         </div>
         <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-line pt-3">
@@ -153,7 +170,10 @@ export function MenuBrowser({ categories, currency }: { categories: MenuCategory
         return (
           <section key={c.id} id={c.id} aria-labelledby={`h-${c.id}`} className="scroll-mt-56 pt-14">
             <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-2 border-b-2 border-leaf pb-3">
-              <h2 id={`h-${c.id}`} className="display text-5xl text-leaf sm:text-6xl">{c.name}</h2>
+              <div className="flex items-center gap-4">
+                {PLATE[c.id] && <Spin rate={0.35} className="h-[4.75rem] w-[4.75rem] shrink-0 sm:h-28 sm:w-28"><Image src={PLATE[c.id]} alt="" fill sizes="7rem" className="object-contain" /></Spin>}
+                <h2 id={`h-${c.id}`} className="display text-5xl text-leaf sm:text-6xl">{c.name}</h2>
+              </div>
               {c.note && <p className="max-w-md text-sm text-muted">{c.note}</p>}
             </div>
             {withPhoto.length > 0 && (
@@ -174,5 +194,6 @@ export function MenuBrowser({ categories, currency }: { categories: MenuCategory
       })}
       <p className="mt-14 text-sm text-muted">Prices in {currency}.</p>
     </div>
+    </>
   );
 }

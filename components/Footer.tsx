@@ -5,7 +5,7 @@ import type { Site } from "@/lib/types";
 export function Footer({ site }: { site: Site }) {
   const link = "underline-offset-4 hover:text-gold hover:underline";
   return (
-    <footer className="on-dark bg-forest text-paper">
+    <footer className="on-dark border-t border-paper/15 bg-forest text-paper">
       <div className="wrap grid gap-12 py-16 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
           <Image src="/images/vegelab-logo.png" alt="Vegelab" width={128} height={128} className="h-32 w-32" />
@@ -29,6 +29,7 @@ export function Footer({ site }: { site: Site }) {
             <li><Link className={link} href="/">Home</Link></li>
             <li><Link className={link} href="/menu">Our menu</Link></li>
             <li><Link className={link} href="/cakes">Cakes</Link></li>
+            <li><Link className={link} href="/functions">Functions and parties</Link></li>
             <li><Link className={link} href="/about">About</Link></li>
             <li><Link className={link} href="/contact">Hours and directions</Link></li>
             <li><a className={link} href={site.links.reserve} target="_blank" rel="noopener noreferrer">Reserve a table</a></li>

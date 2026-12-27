@@ -1,0 +1,19 @@
+{
+  "priceFrom": 38,
+  "menus": [
+    { "name": "Menu 1", "price": 38, "count": "15 dishes and drinks", "sections": [
+      { "name": "Starters", "items": [{ "choose": "Salad", "options": ["Nutty salad", "Greek salad"] }, { "choose": "Soup", "options": ["Clear corn soup", "Creamy corn soup"] }, "Toasted baguette with herb butter", "Chickpea salad with dressing"] },
+      { "name": "Mains", "items": [{ "choose": "Pasta", "options": ["Tomato bolognese", "Pesto"] }, { "choose": "Fried rice", "options": ["Seaweed", "Vege chicken"] }, "Stir-fried mixed veggies", "Homemade fried vege dumplings", "Satay kebab tofu with acar", "Potato egg canapés"] },
+      { "name": "Dessert", "items": ["Double chocolate cake", "Vanilla cream cake", "Bread and butter pudding"] },
+      { "name": "Drinks", "items": ["Ice lemon tea", "Sky juice"] }
+    ] },
+    { "name": "Menu 2", "price": 45, "count": "19 dishes and drinks", "sections": [
+      { "name": "Starters", "items": [{ "choose": "Salad", "options": ["Nutty salad", "Potato egg salad"] }, { "choose": "Soup", "options": ["Mushroom soup", "Creamy corn soup"] }, "Toasted sliced baguette", "Chickpea salad with dressing"] },
+      { "name": "Mains", "items": [{ "choose": "Pasta", "options": ["Tomato bolognese", "Thai pasta"] }, "Pesto fried rice", "Cheezy homemade meatballs", "Grilled mixed veggies with herb butter (mini potato, pumpkin, sweet corn, red pepper, broccoli)", "Homemade fried vege dumplings", "Satay kebab tofu", "Plant-based tuna and egg sandwiches", "Vietnamese rice roll wraps"] },
+      { "name": "Dessert", "items": ["Signature cheesecake", "Vanilla cream cake", "Chocolate peanut cake", "Mung bean soup (sweet dessert)"] },
+      { "name": "Drinks", "items": ["Ice lemon tea with chia seed", "Local coffee", "Sky juice"] }
+    ] }
+  ],
+  "occasions": ["Birthday", "Office", "Full moon", "Wedding", "Temple event", "Other"],
+  "goodToKnow": [{ "q": "Minimum guests", "a": null }, { "q": "How early to book", "a": null }, { "q": "Delivery and setup", "a": null }, { "q": "Deposit", "a": null }]
+}

@@ -8,6 +8,7 @@ const NAV = [
   { href: "/", label: "Home" },
   { href: "/menu", label: "Our menu" },
   { href: "/cakes", label: "Cakes" },
+  { href: "/functions", label: "Functions" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Visit us" },
 ];
@@ -47,8 +48,9 @@ export function Header({ orderUrl, reserveUrl }: { orderUrl: string; reserveUrl:
         </button>
       </div>
       {open && (
-        <div id="mobile-nav" className="on-dark absolute inset-x-0 top-full z-40 h-[calc(100dvh-var(--header))] overflow-auto bg-forest lg:hidden">
-          <nav aria-label="Mobile" className="wrap flex flex-col py-6">
+        <div id="mobile-nav" className="on-dark absolute inset-x-0 top-full z-40 h-[calc(100dvh-var(--header))] overflow-x-clip overflow-y-auto bg-forest lg:hidden">
+          <div aria-hidden="true" className="nav-plate"><Image src="/images/plates/M1.webp" alt="" fill sizes="20rem" loading="eager" className="object-contain" /></div>
+          <nav aria-label="Mobile" className="wrap relative flex flex-col py-6">
             {NAV.map((n) => (
               <Link key={n.href} href={n.href} className="display border-b border-paper/20 py-5 text-5xl text-paper">{n.label}</Link>
             ))}

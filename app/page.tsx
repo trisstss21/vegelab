@@ -1,16 +1,25 @@
 import Image from "next/image";
 import { Button } from "@/components/Button";
-import { Gallery } from "@/components/Gallery";
 import { JsonLd } from "@/components/JsonLd";
 import { Reviews } from "@/components/Reviews";
+import { LazySusan, type SusanDish } from "@/components/LazySusan";
+import { Spin } from "@/components/Spin";
 import { OpenStatus } from "@/components/OpenStatus";
-import { clock, getSite } from "@/lib/content";
-import { GALLERY, PHOTOS } from "@/lib/photos";
+import { clock, findItem, getMenu, getSite, money } from "@/lib/content";
+import { PHOTOS } from "@/lib/photos";
 
 export const revalidate = 300;
 
+/** Menu codes on the turntable, in order. Names and prices come from the menu. */
+const SUSAN = [["E2", "burger"], ["A2V", "A4"], ["R4", "R8"], ["M1", "M1"], ["A4V", "A6"], ["P2", "P3"]];
+const SAY: Record<string, string> = { V: "Vegan", VO: "Vegan option", S: "Spicy" };
+
 export default async function Home() {
-  const site = await getSite();
+  const [site, menu] = await Promise.all([getSite(), getMenu()]);
+  const susan = SUSAN.flatMap(([code, img]): SusanDish[] => {
+    const i = findItem(menu, code);
+    return i ? [{ name: i.name.split(",")[0], price: `RM ${money(i.price)}`, note: i.tags.map((t) => SAY[t]).filter(Boolean).join(", "), img: `/images/plates/${img}.webp` }] : [];
+  });
 
   return (
     <>
@@ -44,15 +53,12 @@ export default async function Home() {
         </ul>
       </section>
 
-      <section className="overflow-hidden py-20 md:py-28" aria-labelledby="gallery">
-        <Gallery photos={GALLERY} title="What’s on the table" />
-        <div className="mt-8 text-center"><Button href="/menu" size="lg">See full menu</Button></div>
-      </section>
+      <LazySusan title="Start with these" dishes={susan} />
 
-      <section className="wrap grid items-center gap-10 pb-20 md:grid-cols-2 md:gap-16 md:pb-28" aria-labelledby="cakes">
-        <div className="relative mx-auto aspect-square w-full max-w-[20rem] md:order-2 md:max-w-[24rem]">
-          <Image src="/images/cakes/wheel-v2.webp" alt="A whole cake made of different slices, with the Vegelab logo in the middle" fill sizes="24rem" className="object-contain" />
-        </div>
+      <section className="wrap grid items-center gap-10 py-20 md:grid-cols-2 md:gap-16 md:py-28" aria-labelledby="cakes">
+        <Spin className="mx-auto aspect-square w-full max-w-[21rem] md:order-2 md:max-w-[29rem]">
+          <Image src="/images/cakes/wheel-v2.webp" alt="A whole cake made of different slices, with the Vegelab logo in the middle" fill sizes="29rem" className="object-contain" />
+        </Spin>
         <div className="text-center md:text-left">
           <h2 id="cakes" className="display text-5xl text-leaf sm:text-6xl">Cakes, baked here</h2>
           <p className="mx-auto mt-4 max-w-md text-lg text-muted md:mx-0">By the slice, or whole on pre-order. Eggless and vegan cakes too.</p>
@@ -60,9 +66,22 @@ export default async function Home() {
         </div>
       </section>
 
+      <section className="bg-panel" aria-labelledby="functions">
+        <div className="wrap grid items-center gap-10 py-16 md:grid-cols-2 md:gap-16 md:py-24">
+          <div className="relative mx-auto aspect-[4/5] w-full max-w-[22rem] overflow-hidden rounded-[22px]">
+            <Image src="/images/functions/spread.webp" alt="Boxes of mini cakes, tarts, sandwiches, wraps and fruit laid out on a long table" fill sizes="22rem" className="object-cover object-bottom" />
+          </div>
+          <div className="text-center md:text-left">
+            <h2 id="functions" className="display text-5xl text-leaf sm:text-6xl">Having a function?</h2>
+            <p className="mx-auto mt-4 max-w-md text-lg text-muted md:mx-0">We’ll do the food. Sharing menus with starters, mains, cakes and drinks, from RM 38 per person.</p>
+            <Button href="/functions" size="lg" className="mt-8">See function menus</Button>
+          </div>
+        </div>
+      </section>
+
       <Reviews site={site} />
 
-      <section className="on-dark bg-char text-paper">
+      <section className="on-dark bg-forest text-paper">
         <div className="wrap grid gap-12 py-20 md:grid-cols-2 md:py-28">
           <div>
             <h2 className="display text-5xl text-bright sm:text-6xl">Come hungry.</h2>
