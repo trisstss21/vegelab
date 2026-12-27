@@ -17,8 +17,8 @@ export function LazySusan({ dishes, title }: { dishes: SusanDish[]; title: strin
     if (el) el.scrollTo({ left: ((Math.round(el.scrollLeft / el.clientWidth) + d + n) % n) * el.clientWidth, behavior: calm() ? "auto" : "smooth" });
   };
   return (
-    <section className="susan on-dark bg-forest text-paper" aria-labelledby="susan">
-      <h2 id="susan" className="display absolute inset-x-0 top-14 text-center text-5xl text-bright sm:text-6xl md:top-16">{title}</h2>
+    <section className="susan bg-paper" aria-labelledby="susan">
+      <h2 id="susan" className="display absolute inset-x-0 top-14 text-center text-5xl text-leaf sm:text-6xl md:top-16">{title}</h2>
       <div ref={disc} className="susan-disc" aria-hidden="true">
         {Array.from({ length: n + 4 }, (_, j) => (
           <div key={j} className="susan-plate" style={{ "--k": j - 2 } as React.CSSProperties}>
@@ -30,14 +30,14 @@ export function LazySusan({ dishes, title }: { dishes: SusanDish[]; title: strin
         onKeyDown={(e) => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); go(e.key === "ArrowRight" ? 1 : -1); } }}>
         {dishes.map((d) => (
           <article key={d.name}>
-            <h3 className="display text-[2.6rem] text-paper sm:text-6xl">{d.name}</h3>
-            <p className="display mt-3 text-3xl text-gold">{d.price}</p>
-            <p className="mt-2 min-h-6 text-paper/80">{d.note}</p>
+            <h3 className="display text-[2.6rem] text-forest sm:text-6xl">{d.name}</h3>
+            <p className="display mt-3 text-3xl text-leaf">{d.price}</p>
+            <p className="mt-2 min-h-6 text-muted">{d.note}</p>
           </article>
         ))}
       </div>
       {[["Previous dish", -1, "M15 5l-7 7 7 7"], ["Next dish", 1, "M9 5l7 7-7 7"]].map(([label, d, path]) => (
-        <button key={label} type="button" onClick={() => go(d as number)} className={`susan-btn ${d === 1 ? "next" : "prev"} hover:bg-paper hover:text-forest`}>
+        <button key={label} type="button" onClick={() => go(d as number)} className={`susan-btn ${d === 1 ? "next" : "prev"}`}>
           <span className="sr-only">{label}</span>
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={path as string} /></svg>
         </button>

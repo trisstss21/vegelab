@@ -57,14 +57,14 @@ dialog::backdrop { background: rgb(1 2 6 / 0.94); }
 /* Lazy Susan (home). Plates sit on a big circle; --a is the swipe position, set in LazySusan.tsx */
 .susan { position: relative; overflow: clip; --p: clamp(17rem, 44svh, min(25rem, 74vw)); --r: max(75rem, 150svh); --t: 9.5rem; }
 .susan-disc { position: absolute; left: 50%; top: calc(var(--t) + var(--p) / 2); --a: 0; }
-.susan-disc::before { content: ""; position: absolute; left: calc(var(--p) * 0.16 - var(--r)); top: calc(var(--p) * 0.16); width: calc(2 * var(--r) - var(--p) * 0.32); aspect-ratio: 1; border-radius: 50%; background: #125230; }
+.susan-disc::before { content: ""; position: absolute; left: calc(var(--p) * 0.16 - var(--r)); top: calc(var(--p) * 0.16); width: calc(2 * var(--r) - var(--p) * 0.32); aspect-ratio: 1; border-radius: 50%; background: var(--color-panel); }
 .susan-plate { position: absolute; width: var(--p); height: var(--p); margin: calc(var(--p) / -2); transform-origin: 50% calc(50% + var(--r)); transform: rotate(calc((var(--k) - var(--a)) * 25deg)); }
-.susan-plate img { filter: drop-shadow(0 16px 16px rgb(4 24 13 / 0.6)); }
+.susan-plate img { filter: drop-shadow(0 14px 14px rgb(28 25 19 / 0.28)); }
 .susan-row { position: relative; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .susan-row::-webkit-scrollbar { display: none; }
 .susan-row article { flex: 0 0 100%; scroll-snap-align: center; text-align: center; padding: calc(var(--t) + var(--p) + 1.75rem) 1.25rem 2rem; }
-.susan-btn { position: absolute; top: calc(var(--t) + var(--p) / 2 - 1.75rem); display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: 50%; border: 2px solid rgb(246 243 236 / 0.7); background: var(--color-forest); transition: background-color 0.2s, color 0.2s; }
-.susan-btn:hover { background: var(--color-paper); }
+.susan-btn { position: absolute; top: calc(var(--t) + var(--p) / 2 - 1.75rem); display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: 50%; border: 2px solid var(--color-leaf); color: var(--color-leaf-dark); background: var(--color-paper); transition: background-color 0.2s, color 0.2s; }
+.susan-btn:hover { background: var(--color-leaf); color: #fff; }
 .susan-btn.prev { left: calc(50% - var(--p) / 2 - 5.5rem); } .susan-btn.next { right: calc(50% - var(--p) / 2 - 5.5rem); }
 @media (max-width: 47.99rem) {
   .susan { --r: 56rem; --t: 8.25rem; }

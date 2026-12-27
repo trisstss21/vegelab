@@ -45,14 +45,6 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="border-b border-line" aria-label="About our food">
-        <ul className="wrap flex flex-col items-center justify-center gap-x-16 gap-y-2 py-8 text-center font-bold text-leaf-dark sm:flex-row md:text-lg">
-          <li>No onion, no garlic</li>
-          <li>Vegan options</li>
-          <li>Baked in-house</li>
-        </ul>
-      </section>
-
       <LazySusan title="Start with these" dishes={susan} />
 
       <section className="wrap grid items-center gap-10 py-20 md:grid-cols-2 md:gap-16 md:py-28" aria-labelledby="cakes">
