@@ -66,7 +66,7 @@ export function PartyTable() {
         {PLATES.map((n) => <div key={n} className="party-plate" aria-hidden="true"><div className="relative h-full w-full"><Image src={`/images/plates/${n}.webp`} alt="" fill loading="eager" sizes="20rem" className="object-contain" /></div></div>)}
         <p ref={one} className="display z-10 self-end px-5 pb-[7svh] text-balance text-center text-6xl [grid-area:1/1] sm:text-8xl">One plate is lunch</p>
         <div ref={many} className="party-text z-10 px-5 text-center [grid-area:1/1]">
-          <h2 className="display mx-auto max-w-[9em] text-balance text-[3.4rem] sm:text-7xl lg:text-8xl">A table of them is a party</h2>
+          <h2 className="display mx-auto max-w-[6em] text-balance text-[3.4rem] sm:text-7xl xl:max-w-[9em] xl:text-8xl">A table of them is a party</h2>
           <p className="mx-auto mt-4 max-w-sm text-balance text-lg text-paper/85">Starters, mains, cakes and drinks, all to share.</p>
           <Button href="#menus" size="lg" className="mt-6">See the menus</Button>
         </div>
