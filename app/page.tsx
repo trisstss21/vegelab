@@ -11,7 +11,7 @@ import { PHOTOS } from "@/lib/photos";
 export const revalidate = 300;
 
 /** Menu codes on the turntable, in order. Names and prices come from the menu. */
-const SUSAN = [["E2", "burger"], ["A2V", "A4"], ["R4", "R8"], ["M1", "steak"], ["A4V", "A6"], ["P2", "P3"]];
+const SUSAN = [["E2", "burger"], ["A2V", "A4"], ["R4", "R8"], ["M1", "steak"], ["R6V", "A6"], ["P2", "P3"]];
 const SAY: Record<string, string> = { V: "Vegan", VO: "Vegan option", S: "Spicy" };
 
 export default async function Home() {

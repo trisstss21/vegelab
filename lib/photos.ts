@@ -9,7 +9,7 @@ export const PHOTOS = {
   breakfast: p("american-breakfast-2000", "American Breakfast plate with fried eggs, sausages, baked beans and toast", "American Breakfast"),
   burger: p("blt-burger-1800-v2", "BLT Chicken Burger with a black bun, black pepper sauce and a Vegelab pick through the top", "BLT Chicken Burger", 1800, 1192),
   padang: p("nasi-padang-1800", "Nasi Padang on brown paper in a woven basket, blue rice under orange curry sauce, with sliced egg, peanuts, vegetables and a papadum", "Nasi Padang", 1800, 1192),
-  chezzy: p("chezzy-rice-1800", "Cheezy Tomato Rice with a cheese-topped plant-based chicken chop, tomato sauce, fried egg, salad and crackers", "Plant-Based Chicken Chop Cheezy Tomato Rice", 1800, 1192),
+  chezzy: p("chezzy-rice-1800", "Cheesy Tomato Chicken Chop Rice with a cheese-topped plant-based chicken chop, tomato sauce, fried egg, salad and crackers", "Cheesy Tomato Chicken Chop Rice", 1800, 1192),
   satay: p("satay-1800", "Crumb-coated satay skewers with peanut sauce and a small salad on a square white plate", "Satay", 1800, 1192),
   fries: p("fries-1800", "A plate of US potato fries with a dip", "US Potato Fries", 1800, 1200),
   rolls: p("rice-paper-rolls-1800", "Vietnamese rice wrap rolls on a black plate with chilli dipping sauce", "Vietnamese Rice Wrap Roll", 1800, 1192),

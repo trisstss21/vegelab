@@ -1,6 +1,6 @@
 {
  "currency": "RM",
- "updated": "2021-09-15",
+ "updated": "2026-12-28",
  "source": "Owner's price list",
  "categories": [
   {
@@ -47,28 +47,6 @@
     },
     {
      "code": "A4V",
-     "name": "Grill Vege & BBQ Tofu",
-     "price": 18.8,
-     "tags": [
-      "V",
-      "C"
-     ],
-     "card": "/images/menu/grill-vege-bbq-tofu.webp",
-     "photo": "/images/dishes/A6.webp"
-    },
-    {
-     "code": "A5",
-     "name": "Caesar Salad",
-     "price": 15.8,
-     "tags": [
-      "D",
-      "E"
-     ],
-     "card": "/images/menu/caesar-salad.webp",
-     "photo": "/images/dishes/A7.webp"
-    },
-    {
-     "code": "A6V",
      "name": "Quinoa & Pumpkin Salad",
      "price": 18.8,
      "tags": [
@@ -79,7 +57,7 @@
      "photo": "/images/dishes/A8.webp"
     },
     {
-     "code": "A7",
+     "code": "A5",
      "name": "Nutty Salad",
      "price": 16.8,
      "tags": [
@@ -89,10 +67,10 @@
      "note": "Vegan with tofu",
      "card": "/images/menu/nutty-salad.webp",
      "photo": "/images/dishes/A9.webp",
-     "veganCode": "A7V"
+     "veganCode": "A5V"
     },
     {
-     "code": "A8V",
+     "code": "A6V",
      "name": "Tofu Sumbat with Kuah Kacang",
      "price": 14.9,
      "tags": [
@@ -101,7 +79,7 @@
      "card": "/images/menu/tofu-sumbat-with-kuah-kacang.webp"
     },
     {
-     "code": "A9V",
+     "code": "A7V",
      "name": "Protein Boost Salad",
      "price": 22.7,
      "tags": [
@@ -119,7 +97,7 @@
    "items": [
     {
      "code": "B1",
-     "name": "Big Mama",
+     "name": "Big Mama (English Classic)",
      "price": 22.8,
      "tags": [
       "D",
@@ -171,74 +149,40 @@
     },
     {
      "code": "B5",
-     "name": "Vege Slider",
-     "price": 10.8,
-     "tags": [
-      "D"
-     ]
-    },
-    {
-     "code": "B6",
-     "name": "Multigrain Toast",
-     "price": 7.5,
+     "name": "Multigrain Toast with Cream Cheese & Tomato",
+     "price": 17.9,
      "tags": [
       "D",
       "E"
      ],
-     "note": "Butter and kaya",
-     "card": "/images/menu/multigrain-toast.webp",
-     "photo": "/images/dishes/B6.webp"
+     "price2": 22.9,
+     "price2Label": "With coffee",
+     "priceLabel": "Regular"
+    },
+    {
+     "code": "B6",
+     "name": "Classic Pancake Platter",
+     "price": 17.9,
+     "tags": [
+      "D",
+      "E"
+     ],
+     "note": "3 pancakes, 1 hash brown, scrambled eggs, maple syrup and butter",
+     "price2": 22.9,
+     "price2Label": "With coffee",
+     "priceLabel": "Regular"
     },
     {
      "code": "B7",
-     "name": "Plant-based Tuna Wholemeal",
-     "price": 22.8,
-     "tags": [
-      "D",
-      "C"
-     ],
-     "card": "/images/menu/plant-based-tuna-wholemeal.webp",
-     "photo": "/images/dishes/S4.webp"
-    }
-   ],
-   "note": "Breakfast dishes B1 to B5 are served from opening until 5:30pm."
-  },
-  {
-   "id": "pancakes",
-   "name": "Pancakes",
-   "kind": "food",
-   "items": [
-    {
-     "code": "C1",
      "name": "Banana Pancake",
      "price": 12.5,
      "tags": [
       "D",
       "E"
      ]
-    },
-    {
-     "code": "C2",
-     "name": "Old School Pancake",
-     "price": 10.5,
-     "tags": [
-      "D",
-      "E"
-     ],
-     "card": "/images/menu/old-school-pancake.webp",
-     "photo": "/images/dishes/C3.webp"
-    },
-    {
-     "code": "C3",
-     "name": "Papa's Pancake",
-     "price": 11.5,
-     "tags": [
-      "D",
-      "E"
-     ]
     }
    ],
-   "note": "Served from opening until 5:30pm."
+   "note": "Breakfast dishes B1 to B4 and pancakes are served from opening until 5:30pm."
   },
   {
    "id": "steak",
@@ -261,16 +205,6 @@
     },
     {
      "code": "M2",
-     "name": "Zero Fish Steak",
-     "price": 28.8,
-     "tags": [
-      "D"
-     ],
-     "card": "/images/menu/zero-fish-steak.webp",
-     "photo": "/images/dishes/M2.webp"
-    },
-    {
-     "code": "M3",
      "name": "Tofish & Chip",
      "price": 23.8,
      "tags": [
@@ -280,6 +214,15 @@
      "img": "/images/photos/tofish-chips-1800.webp",
      "focus": "50% 50%",
      "photo": "/images/dishes/M3.webp"
+    },
+    {
+     "code": "M3",
+     "name": "Grilled Platter",
+     "price": 38.8,
+     "tags": [
+      "D",
+      "E"
+     ]
     }
    ]
   },
@@ -352,17 +295,19 @@
       "D",
       "E",
       "C"
-     ],
-     "card": "/images/menu/fungi-alfredo.webp",
-     "photo": "/images/dishes/P7.webp"
+     ]
     },
     {
      "code": "P6",
-     "name": "Handmade Meatball Penne Pasta",
-     "price": 19.9,
+     "name": "Lasagna",
+     "price": 18.8,
      "tags": [
-      "D"
-     ]
+      "D",
+      "E",
+      "C"
+     ],
+     "card": "/images/menu/lasagna.webp",
+     "photo": "/images/dishes/D6.webp"
     }
    ]
   },
@@ -373,7 +318,7 @@
    "items": [
     {
      "code": "R1",
-     "name": "Plant-Based Chicken Chop Cheezy Tomato Rice",
+     "name": "Cheesy Tomato Chicken Chop Rice",
      "price": 20.8,
      "tags": [
       "D",
@@ -401,7 +346,7 @@
     },
     {
      "code": "R3V",
-     "name": "Vegan Red Quinoa Rice, Peppery Batter VG Chicken",
+     "name": "Vegan Red Quinoa Rice with Peppery Chicken",
      "price": 22.8,
      "tags": [
       "V",
@@ -431,9 +376,19 @@
       "E",
       "S"
      ]
+    },
+    {
+     "code": "R6V",
+     "name": "Tofu Buddha Bowl",
+     "price": 18.8,
+     "tags": [
+      "V",
+      "C"
+     ],
+     "card": "/images/menu/grill-vege-bbq-tofu.webp",
+     "photo": "/images/dishes/A6.webp"
     }
-   ],
-   "note": "Extras: white rice 1.50, quinoa rice 3.00."
+   ]
   },
   {
    "id": "burgers",
@@ -482,7 +437,7 @@
     },
     {
      "code": "E4",
-     "name": "Double Zesgter Burger",
+     "name": "Double Zegster Burger",
      "price": 23.5,
      "tags": [
       "D",
@@ -490,6 +445,15 @@
      ],
      "note": "Two homemade plant-based patties, with fries",
      "card": "/images/menu/double-zesgter-burger.webp"
+    },
+    {
+     "code": "E5",
+     "name": "Chicken & Egg Burrito",
+     "price": 16.8,
+     "tags": [
+      "D",
+      "E"
+     ]
     }
    ]
   },
@@ -557,21 +521,143 @@
    "note": "10 inch thin crust."
   },
   {
+   "id": "lunch-set",
+   "name": "Lunch Set",
+   "kind": "food",
+   "items": [
+    {
+     "code": "L1",
+     "name": "Nasi Lemak Original (Biasa)",
+     "price": 9.9,
+     "tags": [
+      "E",
+      "S"
+     ],
+     "note": "Comes with pandan water"
+    },
+    {
+     "code": "L2",
+     "name": "Nasi Lemak with Telur Goreng",
+     "price": 10.9,
+     "tags": [
+      "E",
+      "S"
+     ],
+     "note": "Comes with pandan water"
+    },
+    {
+     "code": "L3",
+     "name": "Nasi Lemak with Fried Tempeh",
+     "price": 12.9,
+     "tags": [
+      "E",
+      "S"
+     ],
+     "note": "Comes with pandan water"
+    },
+    {
+     "code": "L4",
+     "name": "Nasi Lemak with Ayam Goreng",
+     "price": 14.9,
+     "tags": [
+      "E",
+      "S"
+     ],
+     "note": "Comes with pandan water"
+    },
+    {
+     "code": "L5",
+     "name": "Nasi Lemak with Sambal Petai",
+     "price": 17.9,
+     "tags": [
+      "E",
+      "S"
+     ],
+     "note": "Comes with pandan water"
+    },
+    {
+     "code": "L6",
+     "name": "Rendang Mutton Rice",
+     "price": 15.9,
+     "tags": [
+      "E",
+      "S"
+     ],
+     "note": "Comes with pandan water"
+    },
+    {
+     "code": "L7V",
+     "name": "Burrito: Tempeh & Sesame Sauce",
+     "price": 13.9,
+     "tags": [
+      "V"
+     ],
+     "note": "Comes with green tea"
+    },
+    {
+     "code": "L8",
+     "name": "Burrito: Fried Chicken & Spicy Sauce",
+     "price": 14.9,
+     "tags": [
+      "D"
+     ],
+     "note": "Comes with green tea"
+    },
+    {
+     "code": "L9V",
+     "name": "Burrito: Tofu & Crispy Chicken Floss",
+     "price": 14.9,
+     "tags": [
+      "V"
+     ],
+     "note": "Comes with green tea"
+    }
+   ]
+  },
+  {
+   "id": "better-2-gather-set",
+   "name": "Better-2-Gather Set",
+   "kind": "food",
+   "items": [
+    {
+     "code": "S1",
+     "name": "Set 1: Two Burgers",
+     "price": 28.8,
+     "tags": [
+      "D",
+      "E"
+     ],
+     "note": "1 fish burger, 1 chicken burger and 2 drinks (100 Plus, Coke or Lemon Juice)"
+    },
+    {
+     "code": "S2",
+     "name": "Set 2: Tofish & Burrito",
+     "price": 28.8,
+     "tags": [
+      "D",
+      "E"
+     ],
+     "note": "Tofish, burrito, small fries and 2 drinks (100 Plus, Coke or Lemon Juice)"
+    },
+    {
+     "code": "S3",
+     "name": "Set 3: Quesadilla",
+     "price": 28.8,
+     "tags": [
+      "D",
+      "E"
+     ],
+     "note": "Quesadilla, small fries and 2 drinks (100 Plus, Coke or Lemon Juice)"
+    }
+   ]
+  },
+  {
    "id": "sides",
    "name": "Sides",
    "kind": "food",
    "items": [
     {
      "code": "D1V",
-     "name": "Hash Brown (3 pcs)",
-     "price": 11.8,
-     "tags": [
-      "V"
-     ],
-     "card": "/images/menu/hash-brown-3-pcs.webp"
-    },
-    {
-     "code": "D2V",
      "name": "Crispy Beancurd (2 pcs)",
      "price": 9.0,
      "tags": [
@@ -579,19 +665,7 @@
      ]
     },
     {
-     "code": "D3",
-     "name": "Lasagna",
-     "price": 18.8,
-     "tags": [
-      "D",
-      "E",
-      "C"
-     ],
-     "card": "/images/menu/lasagna.webp",
-     "photo": "/images/dishes/D6.webp"
-    },
-    {
-     "code": "D4V",
+     "code": "D2V",
      "name": "Satay (6 pcs)",
      "price": 16.8,
      "tags": [
@@ -605,20 +679,20 @@
      "photo": "/images/dishes/D7.webp"
     },
     {
-     "code": "D5",
+     "code": "D3",
      "name": "US Potato Fries",
      "price": 12.0,
      "tags": [
       "E"
      ],
+     "note": "Served with mustard mayo, which contains egg",
      "card": "/images/menu/us-potato-fries.webp",
      "img": "/images/photos/fries-1800.webp",
      "focus": "50% 55%",
-     "photo": "/images/dishes/D8.webp",
-     "note": "Served with mustard mayo, which contains egg"
+     "photo": "/images/dishes/D8.webp"
     },
     {
-     "code": "D6V",
+     "code": "D4V",
      "name": "Acar-acar 200g",
      "price": 7.9,
      "tags": [
@@ -626,33 +700,29 @@
      ]
     },
     {
-     "code": "D7",
-     "name": "Bangers and Mash",
-     "price": 18.8,
-     "tags": [
-      "D"
-     ]
-    },
-    {
-     "code": "D8",
+     "code": "D5",
      "name": "Mashed Potato",
-     "price": 13.8,
+     "price": 5.9,
      "tags": [
       "D"
      ],
-     "card": "/images/menu/mashed-potato.webp"
+     "priceLabel": "1 scoop",
+     "note": "1 scoop is about 113g",
+     "card": "/images/menu/mashed-potato.webp",
+     "price2": 12.0,
+     "price2Label": "3 scoops"
     },
     {
-     "code": "D9V",
+     "code": "D6V",
      "name": "Sweet Corn 150g",
-     "price": 7.9,
+     "price": 6.0,
      "tags": [
       "V"
      ]
     },
     {
-     "code": "D10V",
-     "name": "Mini Tofu with Thai Chilli",
+     "code": "D7V",
+     "name": "Mini Tofu with Thai Chilli or Satay Sauce",
      "price": 7.9,
      "tags": [
       "V",
@@ -660,12 +730,12 @@
      ]
     },
     {
-     "code": "D11V",
-     "name": "Mini Tofu with Satay Sauce",
-     "price": 7.9,
+     "code": "D8",
+     "name": "Pan Fried Dumplings",
+     "price": 9.5,
      "tags": [
-      "V",
-      "S"
+      "D",
+      "E"
      ]
     }
    ]
@@ -760,16 +830,14 @@
      "tags": [
       "D",
       "E",
-      "C",
-      "VO"
+      "C"
      ],
      "note": "67% dark chocolate",
-     "photo": "/images/cakes/F10.webp",
-     "veganCode": "F8V"
+     "photo": "/images/cakes/F10.webp"
     },
     {
      "code": "F9",
-     "name": "Pandan Coconut Cake",
+     "name": "Onde-onde Cake",
      "price": 8.3,
      "tags": [
       "D",
@@ -825,7 +893,7 @@
      "price": 11.0,
      "tags": [],
      "priceLabel": "Hot",
-     "price2": 12.0,
+     "price2": 12.5,
      "price2Label": "Cold"
     },
     {
@@ -843,7 +911,7 @@
      "price": 11.0,
      "tags": [],
      "priceLabel": "Hot",
-     "price2": 12.0,
+     "price2": 12.5,
      "price2Label": "Cold"
     },
     {
@@ -871,10 +939,10 @@
     {
      "code": "G10",
      "name": "Earl Grey Latte",
-     "price": 6.0,
+     "price": 8.5,
      "tags": [],
      "priceLabel": "Hot",
-     "price2": 7.0,
+     "price2": 9.5,
      "price2Label": "Cold"
     },
     {
@@ -898,8 +966,7 @@
      "price": 4.8,
      "tags": []
     }
-   ],
-   "note": "Add-ons: fresh milk 50ml 1.50, fresh cream 1.00."
+   ]
   },
   {
    "id": "juices",
@@ -917,38 +984,11 @@
     },
     {
      "code": "J2",
-     "name": "Dragon Tomato",
-     "price": 7.0,
-     "tags": [],
-     "priceLabel": "Regular",
-     "price2": 9.0,
-     "price2Label": "Large"
-    },
-    {
-     "code": "J3",
      "name": "Green Apple & Cucumber",
      "price": 6.9,
      "tags": [],
      "priceLabel": "Regular",
      "price2": 8.9,
-     "price2Label": "Large"
-    },
-    {
-     "code": "J4",
-     "name": "Fruit Punch Mix",
-     "price": 7.9,
-     "tags": [],
-     "priceLabel": "Regular",
-     "price2": 9.9,
-     "price2Label": "Large"
-    },
-    {
-     "code": "J5",
-     "name": "Watermelon Mint",
-     "price": 7.0,
-     "tags": [],
-     "priceLabel": "Regular",
-     "price2": 9.0,
      "price2Label": "Large"
     }
    ]
@@ -986,6 +1026,12 @@
      "code": "T5",
      "name": "Earl Grey",
      "price": 5.0,
+     "tags": []
+    },
+    {
+     "code": "T6",
+     "name": "Fruit Tea Pot (3-4 pax)",
+     "price": 22.0,
      "tags": []
     }
    ]
@@ -1049,7 +1095,7 @@
     },
     {
      "code": "N7",
-     "name": "Lemon Water",
+     "name": "Lemon Juice",
      "price": 3.5,
      "tags": [],
      "priceLabel": "Hot",
@@ -1064,6 +1110,53 @@
      "priceLabel": "Hot",
      "price2": 2.0,
      "price2Label": "Cold"
+    }
+   ]
+  },
+  {
+   "id": "add-ons",
+   "name": "Add-ons",
+   "kind": "food",
+   "items": [
+    {
+     "code": "X1V",
+     "name": "Hash Brown (1 pc)",
+     "price": 4.0,
+     "tags": [
+      "V"
+     ]
+    },
+    {
+     "code": "X2",
+     "name": "US Potato Fries (add-on portion)",
+     "price": 5.0,
+     "tags": [
+      "E"
+     ]
+    },
+    {
+     "code": "X3",
+     "name": "White rice",
+     "price": 1.5,
+     "tags": []
+    },
+    {
+     "code": "X4",
+     "name": "Quinoa rice",
+     "price": 3.0,
+     "tags": []
+    },
+    {
+     "code": "X5",
+     "name": "Fresh milk 50ml",
+     "price": 1.5,
+     "tags": []
+    },
+    {
+     "code": "X6",
+     "name": "Fresh cream",
+     "price": 1.0,
+     "tags": []
     }
    ]
   }
